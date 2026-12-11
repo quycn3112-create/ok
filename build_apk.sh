@@ -6,7 +6,7 @@ echo "  DONG GOI FILE ANDROID APK - ON LUYEN HOC TAP CHINH TRI"
 echo "============================================================"
 
 echo "[1/4] Cai dat thu vien Node.js..."
-npm install
+npm install --legacy-peer-deps
 
 echo "[2/4] Build giao dien Web + 15 bai hat karaoke offline..."
 npm run build

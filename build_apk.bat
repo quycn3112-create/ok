@@ -19,8 +19,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
+if "%ANDROID_HOME%"=="" (
+    if exist "%LOCALAPPDATA%\Android\Sdk" (
+        set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
+        set "ANDROID_SDK_ROOT=%LOCALAPPDATA%\Android\Sdk"
+        echo [INFO] Tu dong phat hien Android SDK: %LOCALAPPDATA%\Android\Sdk
+    )
+)
+
 echo [1/4] Cai dat thu vien Node.js...
-call npm install
+call npm install --legacy-peer-deps
 if errorlevel 1 (
     echo [LOI] npm install that bai.
     pause
@@ -50,7 +58,7 @@ set BUILD_ERR=%errorlevel%
 popd
 
 if not "%BUILD_ERR%"=="0" (
-    echo [LOI] Bien dich Gradle that bai. Hay kiem tra da cai Android SDK / ANDROID_HOME chua.
+    echo [LOI] Bien dich Gradle that bai. Hay kiem tra da cai Android Studio / Android SDK chua.
     pause
     exit /b 1
 )
