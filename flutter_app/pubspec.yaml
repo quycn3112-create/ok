@@ -1,0 +1,29 @@
+name: on_luyen_chinh_tri
+description: Ứng dụng Ôn Luyện Học Tập Chính Trị hoạt động hoàn toàn offline trên Windows và Android.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  sqflite: ^2.3.3+1
+  sqflite_common_ffi: ^2.3.3
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  file_picker: ^8.1.2
+  excel: ^4.0.6
+  archive: ^3.6.1
+  crypto: ^3.0.5
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

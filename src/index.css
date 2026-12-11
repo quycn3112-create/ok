@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-army-950: #0e1e15;
+  --color-army-900: #132a1e;
+  --color-army-800: #1b3b2b;
+  --color-army-700: #254f3a;
+  --color-army-600: #31664c;
+  --color-army-100: #e7ede9;
+  --color-army-50: #f5f6f3;
+
+  --color-gold-600: #9a7210;
+  --color-gold-500: #c59b27;
+  --color-gold-400: #d9b44a;
+  --color-gold-100: #faf3dc;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* GPU-composited animations guaranteed to run smoothly in PWA, Android WebView, iOS, and Desktop wrappers */
+@keyframes gold-shimmer {
+  0% {
+    transform: translate3d(-145%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(255%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes soft-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes pulse-gold-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(242, 201, 76, 0.38), 0 18px 42px rgba(127, 29, 29, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(242, 201, 76, 0), 0 22px 50px rgba(127, 29, 29, 0.46);
+  }
+}
+
+@keyframes subtle-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.animate-gold-shimmer {
+  animation: gold-shimmer 3.2s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-soft-float {
+  animation: soft-float 4s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold-ring 3s ease-in-out infinite;
+}
+
+.animate-subtle-pop {
+  animation: subtle-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-tile {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.app-tile:active {
+  transform: scale(0.965) translateZ(0);
+}
+
+.app-safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
+.app-backdrop {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}

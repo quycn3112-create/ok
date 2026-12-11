@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Phần Mềm Bổ Trợ Học Tập Chính Trị",
+  "short_name": "Chính Trị",
+  "description": "Ứng dụng ôn luyện, kiểm tra kiến thức giáo dục chính trị hoạt động hoàn toàn offline cho đơn vị quân đội.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#7F1D1D",
+  "background_color": "#FDF8E4",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

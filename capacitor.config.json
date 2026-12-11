@@ -1,0 +1,13 @@
+{
+  "appId": "vn.qdnd.onluyenchinhtri",
+  "appName": "Ôn Luyện Chính Trị",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#FDF8E4",
+    "allowMixedContent": true,
+    "captureInput": true
+  }
+}

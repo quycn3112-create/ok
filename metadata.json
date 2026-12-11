@@ -1,0 +1,6 @@
+{
+  "name": "Ôn Luyện Học Tập Chính Trị",
+  "description": "Ứng dụng ôn luyện, kiểm tra kiến thức giáo dục chính trị hoạt động hoàn toàn offline cho đơn vị quân đội.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
