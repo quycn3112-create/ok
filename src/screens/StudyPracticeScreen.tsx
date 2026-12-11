@@ -978,8 +978,8 @@ export const StudyPracticeScreen: React.FC = () => {
           </button>
         </section>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-[#DDE2DC] bg-white p-6 shadow-xs lg:col-span-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
+          <section className="rounded-xl border border-[#DDE2DC] bg-white p-4 shadow-xs sm:p-6 lg:col-span-8">
             <div className="flex items-center justify-between border-b border-[#E7EDE9] pb-4">
               <span className="font-mono text-sm font-semibold tabular-nums text-[#1B3B2B]">
                 Câu hỏi {safeIndex + 1} / {activeQuestions.length}
@@ -1030,14 +1030,14 @@ export const StudyPracticeScreen: React.FC = () => {
                         disabled={checked}
                         whileTap={checked ? undefined : { scale: 0.985 }}
                         onClick={() => handleSelectOption(label)}
-                        className={`gpu-layer flex w-full items-start gap-3.5 rounded-xl border p-4 text-left transition ${containerCls}`}
+                        className={`gpu-layer flex min-h-[52px] w-full items-start gap-3 rounded-xl border p-3.5 text-left transition sm:gap-3.5 sm:p-4 ${containerCls}`}
                       >
                         <span
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${labelBoxCls}`}
                         >
                           {label}
                         </span>
-                        <span className="flex-1 pt-0.5 text-sm leading-relaxed">
+                        <span className="flex-1 pt-0.5 text-[15px] leading-relaxed sm:text-sm">
                           {currentQuestion.options[label]}
                         </span>
                         {checked && isCorrectAnswer && (
@@ -1093,13 +1093,13 @@ export const StudyPracticeScreen: React.FC = () => {
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#E7EDE9] pt-5">
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E7EDE9] pt-4 sm:mt-6 sm:pt-5">
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 disabled={safeIndex === 0}
                 onClick={() => handleJumpQuestion(safeIndex - 1)}
-                className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#DDE2DC] bg-white px-4 py-2 text-sm font-medium text-[#334139] transition hover:bg-[#F5F6F3] disabled:opacity-40"
+                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#DDE2DC] bg-white px-4 py-2 text-sm font-semibold text-[#334139] transition hover:bg-[#F5F6F3] disabled:opacity-40 sm:flex-initial"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Câu trước
@@ -1110,7 +1110,7 @@ export const StudyPracticeScreen: React.FC = () => {
                 whileTap={{ scale: 0.96 }}
                 disabled={safeIndex >= activeQuestions.length - 1}
                 onClick={() => handleJumpQuestion(safeIndex + 1)}
-                className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#1B3B2B] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#132A1E] disabled:opacity-40"
+                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1B3B2B] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#132A1E] disabled:opacity-40 sm:flex-initial"
               >
                 Câu tiếp theo
                 <ArrowRight className="h-4 w-4" />
@@ -1118,13 +1118,13 @@ export const StudyPracticeScreen: React.FC = () => {
             </div>
           </section>
 
-          <aside className="rounded-xl border border-[#DDE2DC] bg-white p-5 shadow-xs lg:col-span-4">
+          <aside className="rounded-xl border border-[#DDE2DC] bg-white p-4 shadow-xs sm:p-5 lg:col-span-4">
             <h3 className="text-sm font-bold text-[#142018]">Danh sách câu hỏi</h3>
             <p className="mt-1 text-xs text-[#4B5B51]">
               Chọn số thứ tự để chuyển nhanh đến câu hỏi
             </p>
 
-            <div className="mt-4 grid grid-cols-5 gap-2">
+            <div className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-8 lg:grid-cols-5">
               {activeQuestions.map((q, idx) => {
                 const ans = sessionAnswered[q.id];
                 const isCurrent = idx === safeIndex;
@@ -1143,7 +1143,7 @@ export const StudyPracticeScreen: React.FC = () => {
                     type="button"
                     whileTap={{ scale: 0.92 }}
                     onClick={() => handleJumpQuestion(idx)}
-                    className={`h-10 rounded-lg border font-mono text-xs tabular-nums transition ${cls}`}
+                    className={`min-h-[44px] rounded-lg border font-mono text-xs tabular-nums transition ${cls}`}
                   >
                     {idx + 1}
                   </motion.button>

@@ -2,21 +2,28 @@ import React, { useState } from 'react';
 import { Download } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
+function isCapacitorNative(): boolean {
+  if (typeof window === 'undefined') return false;
+  const cap = (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  return Boolean(cap?.isNativePlatform?.());
+}
+
 export const PWAInstallButton: React.FC = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
-  if (isInstalled) return null;
+  if (isInstalled || isCapacitorNative()) return null;
 
   if (isInstallable) {
     return (
       <button
         type="button"
         onClick={install}
-        className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-[#D9B44A]/60 bg-[#FAF3DC] px-3 py-1.5 text-xs font-semibold text-[#132A1E] transition hover:bg-[#f4e8c1]"
+        className="flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D9B44A]/60 bg-[#FAF3DC] px-3 py-1.5 text-xs font-semibold text-[#132A1E] transition hover:bg-[#f4e8c1]"
       >
         <Download className="h-3.5 w-3.5" />
-        Cài đặt ứng dụng Offline
+        <span className="hidden sm:inline">Cài đặt ứng dụng Offline</span>
+        <span className="sm:hidden">Cài đặt</span>
       </button>
     );
   }
@@ -27,10 +34,11 @@ export const PWAInstallButton: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DDE2DC] bg-white px-3 py-1.5 text-xs font-medium text-[#1B3B2B] hover:bg-[#F5F6F3]"
+          className="flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DDE2DC] bg-white px-3 py-1.5 text-xs font-medium text-[#1B3B2B] hover:bg-[#F5F6F3]"
         >
           <Download className="h-3.5 w-3.5" />
-          Cài lên thiết bị
+          <span className="hidden sm:inline">Cài lên thiết bị</span>
+          <span className="sm:hidden">Cài đặt</span>
         </button>
 
         {showIOSGuide && (
@@ -45,7 +53,7 @@ export const PWAInstallButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-4 w-full rounded-lg bg-[#1B3B2B] py-2 text-sm font-semibold text-white"
+                className="mt-4 min-h-[44px] w-full rounded-lg bg-[#1B3B2B] py-2 text-sm font-semibold text-white"
               >
                 Đã hiểu
               </button>

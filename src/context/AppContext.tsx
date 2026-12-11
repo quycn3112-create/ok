@@ -75,8 +75,6 @@ interface AppContextValue {
   setActiveEditorTab: (tab: EditorTab | null) => void;
   selectedEditorCategoryId: number | null;
   setSelectedEditorCategoryId: (id: number | null) => void;
-  showProfileModal: boolean;
-  setShowProfileModal: (val: boolean) => void;
   showAdminAuthModal: boolean;
   setShowAdminAuthModal: (val: boolean) => void;
   refreshData: () => void;
@@ -134,7 +132,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
-  const [showProfileModal, setShowProfileModal] = useState(false);
   const [showAdminAuthModal, setShowAdminAuthModal] = useState(false);
 
   const triggerExamBackSignal = useCallback(() => {
@@ -240,8 +237,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveEditorTab,
         selectedEditorCategoryId,
         setSelectedEditorCategoryId,
-        showProfileModal,
-        setShowProfileModal,
         showAdminAuthModal,
         setShowAdminAuthModal,
         refreshData,

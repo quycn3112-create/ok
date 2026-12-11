@@ -40,22 +40,15 @@ export const ExamResultScreen: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Summary Card */}
-      <section className="rounded-xl border border-[#DDE2DC] bg-white p-6 sm:p-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#E7EDE9] pb-6 lg:flex-row lg:items-center">
+      <section className="rounded-xl border border-[#DDE2DC] bg-white p-4 sm:p-8">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#E7EDE9] pb-5 lg:flex-row lg:items-center">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5B51]">
               <span className="font-semibold text-[#1B3B2B]">KẾT QUẢ KIỂM TRA</span>
               <span aria-hidden="true">·</span>
               <span>{formatDateTimeVi(result.submittedAt)}</span>
             </div>
-            <h1 className="text-2xl font-bold text-[#142018]">{result.examTitle}</h1>
-            <p className="text-sm text-[#334139]">
-              Họ và tên:{' '}
-              <strong className="font-semibold text-[#142018]">
-                {result.userRank} {result.userFullName}
-              </strong>{' '}
-              · Đơn vị: {result.userUnit}
-            </p>
+            <h1 className="text-xl font-bold text-[#142018] sm:text-2xl">{result.examTitle}</h1>
           </div>
 
           <div className="flex items-center gap-4">

@@ -67,7 +67,7 @@ export const LearnerDashboardScreen: React.FC = () => {
   ];
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#FCEAA6]">
+    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#FCEAA6] select-none">
       {/* Scene 2 Bronze Drum & Lotus Backdrop */}
       <img
         src="/assets/aistudio/B_O_C_O_THAM_LU_N__1__d636f6c8.png"
@@ -82,31 +82,31 @@ export const LearnerDashboardScreen: React.FC = () => {
         }}
       />
 
-      {/* Rich Crimson & Gold Top Bar (No Account/Login Controls) */}
+      {/* Rich Crimson & Gold Top Bar */}
       <motion.header
-        initial={{ opacity: 0, y: -14 }}
+        initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32 }}
-        className="app-safe-top gpu-layer relative z-10 flex items-center justify-between gap-3 border-b-2 border-[#F2C94C] bg-gradient-to-r from-[#7F1D1D] via-[#A31616] to-[#7F1D1D] px-4 pb-3 text-white shadow-lg sm:px-8"
+        transition={{ duration: 0.25 }}
+        className="app-safe-top gpu-layer relative z-10 flex items-center justify-between gap-2 border-b-2 border-[#F2C94C] bg-gradient-to-r from-[#7F1D1D] via-[#A31616] to-[#7F1D1D] px-3 pb-2.5 text-white shadow-lg sm:gap-3 sm:px-8 sm:pb-3"
       >
         <motion.button
           type="button"
           whileTap={{ scale: 0.95 }}
           onClick={() => setHasEnteredApp(false)}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg border border-[#FDE68A]/60 bg-black/20 px-3.5 py-1.5 text-xs font-bold text-[#FFE999] transition hover:bg-black/35"
+          className="flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-lg border border-[#FDE68A]/60 bg-black/20 px-3 py-1.5 text-xs font-bold text-[#FFE999] transition hover:bg-black/35 sm:px-3.5"
         >
           <ArrowLeft className="h-4 w-4" />
-          Trang chủ
+          <span>Trang chủ</span>
         </motion.button>
 
-        <div className="flex items-center justify-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-3">
           <img
             src="/assets/aistudio/logo-quan-doi-nhan-dan-viet-nam-vector-03_f6880e92.png"
             alt="Logo Quân đội nhân dân Việt Nam"
             className="hidden h-9 w-auto object-contain drop-shadow sm:block"
           />
-          <h1 className="text-center text-sm font-bold tracking-wide text-[#FFFDF2] drop-shadow sm:text-lg">
-            PHẦN MỀM BỔ TRỢ HỌC TẬP CHÍNH TRỊ
+          <h1 className="truncate text-center text-xs font-bold tracking-wide text-[#FFFDF2] drop-shadow sm:text-lg">
+            HỌC TẬP CHÍNH TRỊ
           </h1>
           <img
             src="/assets/aistudio/image_32338283.png"
@@ -115,56 +115,56 @@ export const LearnerDashboardScreen: React.FC = () => {
           />
         </div>
 
-        <div className="flex min-w-[90px] shrink-0 items-center justify-end">
+        <div className="flex shrink-0 items-center justify-end sm:min-w-[90px]">
           <PWAInstallButton />
         </div>
       </motion.header>
 
-      {/* Centered 3x2 Square Tiles Showing ONLY Function Name + Icon */}
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pt-5 pb-20 sm:px-8 sm:pb-24">
+      {/* Android-Optimized 2-Column Thumb Grid on Mobile -> 3x2 on Desktop */}
+      <main className="app-safe-bottom relative z-10 flex flex-1 flex-col items-center justify-center px-3 pt-4 pb-8 sm:px-8 sm:pt-6 sm:pb-20">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="mb-7 rounded-2xl border-2 border-[#F2C94C] bg-gradient-to-r from-[#8B0E0E] via-[#A81616] to-[#8B0E0E] px-8 py-2.5 text-center shadow-md"
+          transition={{ duration: 0.3 }}
+          className="mb-4 rounded-2xl border-2 border-[#F2C94C] bg-gradient-to-r from-[#8B0E0E] via-[#A81616] to-[#8B0E0E] px-6 py-2 text-center shadow-md sm:mb-7 sm:px-8 sm:py-2.5"
         >
-          <h2 className="text-lg font-bold tracking-wider text-[#FFE999] sm:text-2xl">
+          <h2 className="text-base font-bold tracking-wider text-[#FFE999] sm:text-2xl">
             BẢNG CHỨC NĂNG
           </h2>
         </motion.div>
 
-        <div className="grid max-w-4xl grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <div className="grid w-full max-w-4xl grid-cols-2 justify-items-center gap-3 sm:gap-6 lg:grid-cols-3">
           {functionTiles.map((tile, idx) => {
             const Icon = tile.icon;
             return (
               <motion.button
                 key={tile.title}
                 type="button"
-                initial={{ opacity: 0, y: 24, scale: 0.92 }}
+                initial={{ opacity: 0, y: 16, scale: 0.94 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
                   type: 'spring',
-                  stiffness: 320,
-                  damping: 24,
-                  delay: 0.055 * idx,
+                  stiffness: 340,
+                  damping: 26,
+                  delay: 0.035 * idx,
                 }}
-                whileHover={{ y: -7, scale: 1.04 }}
+                whileHover={{ y: -5, scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={tile.onClick}
-                className={`gpu-layer app-tile group relative flex h-44 w-56 flex-col items-center justify-center gap-3.5 overflow-hidden rounded-3xl border-2 bg-gradient-to-br p-5 text-center text-white shadow-xl transition-shadow hover:shadow-2xl sm:h-48 sm:w-60 ${tile.gradient} ${tile.borderColor}`}
+                className={`gpu-layer app-tile group relative flex min-h-[144px] w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-3.5 text-center text-white shadow-lg transition-shadow hover:shadow-2xl sm:h-48 sm:w-60 sm:gap-3.5 sm:rounded-3xl sm:p-5 ${tile.gradient} ${tile.borderColor}`}
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-150"
+                  className="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-150 sm:h-28 sm:w-28"
                 />
 
                 <span
-                  className={`relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-2xl shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${tile.badgeClass}`}
+                  className={`relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-2xl shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 sm:h-14 sm:w-14 ${tile.badgeClass}`}
                 >
-                  <Icon className="h-7 w-7" />
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                 </span>
 
-                <h3 className="relative z-10 text-base font-bold leading-snug tracking-wide text-[#FFFDF2] drop-shadow sm:text-lg">
+                <h3 className="relative z-10 text-xs font-bold leading-snug tracking-wide text-[#FFFDF2] drop-shadow sm:text-lg">
                   {tile.title}
                 </h3>
               </motion.button>

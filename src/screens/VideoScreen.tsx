@@ -323,7 +323,7 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
                       setCurrentSelectedId(vid.id);
                     }
                   }}
-                  className={`group relative flex min-h-[200px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-5 text-left text-white shadow-lg transition-shadow hover:shadow-2xl ${palette.bg} ${palette.border}`}
+                  className={`group relative flex min-h-[164px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-4 text-left text-white shadow-lg transition-shadow hover:shadow-2xl sm:min-h-[200px] sm:p-5 ${palette.bg} ${palette.border}`}
                 >
                   <span
                     aria-hidden="true"
@@ -386,7 +386,7 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
   // ==================== VIEW 2: FULL-WIDTH VIDEO THEATER ====================
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-[#DDE2DC] bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-[#DDE2DC] bg-white p-3 sm:p-6">
         {embedded && (
           <div className="mb-4">
             <button
@@ -436,7 +436,7 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
                   key={rate}
                   type="button"
                   onClick={() => setPlaybackRate(rate)}
-                  className={`rounded-md border px-2.5 py-1 font-mono text-xs font-semibold ${
+                  className={`min-h-[38px] rounded-md border px-3 py-1 font-mono text-xs font-semibold ${
                     playbackRate === rate
                       ? 'border-[#1E40AF] bg-[#1E40AF] text-white'
                       : 'border-[#DDE2DC] bg-[#F5F6F3] text-[#334139] hover:bg-[#E7EDE9]'

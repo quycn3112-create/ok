@@ -667,15 +667,15 @@ export const ExamScreen: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#1B3B2B] bg-[#1B3B2B] px-5 py-4 text-white">
-        <div>
-          <p className="text-xs text-[#D9B44A]">ĐANG LÀM BÀI KIỂM TRA · KHÔNG HIỂN THỊ ĐÁP ÁN</p>
-          <h1 className="text-base font-bold text-white sm:text-lg">{examTitle}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1B3B2B] bg-[#1B3B2B] px-3.5 py-3 text-white sm:px-5 sm:py-4">
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] text-[#D9B44A] sm:text-xs">ĐANG LÀM BÀI KIỂM TRA</p>
+          <h1 className="truncate text-sm font-bold text-white sm:text-lg">{examTitle}</h1>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-4">
           <div
-            className={`flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-base font-semibold tabular-nums ${
+            className={`flex min-h-[42px] items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-sm font-semibold tabular-nums sm:text-base ${
               isTimeCritical ? 'bg-[#B91C1C] text-white' : 'bg-white/10 text-[#D9B44A]'
             }`}
           >
@@ -687,7 +687,7 @@ export const ExamScreen: React.FC = () => {
             type="button"
             disabled={submitting}
             onClick={() => setConfirmSubmitOpen(true)}
-            className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#D9B44A] px-4 py-2 text-sm font-bold text-[#132A1E] transition hover:bg-[#e3c264]"
+            className="flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#D9B44A] px-3.5 py-2 text-xs font-bold text-[#132A1E] transition hover:bg-[#e3c264] sm:px-4 sm:text-sm"
           >
             <Send className="h-4 w-4" />
             Nộp bài
@@ -696,8 +696,8 @@ export const ExamScreen: React.FC = () => {
       </div>
 
       {currentItem && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-[#DDE2DC] bg-white p-6 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
+          <section className="rounded-xl border border-[#DDE2DC] bg-white p-4 sm:p-6 lg:col-span-8">
             <div className="flex items-center justify-between border-b border-[#E7EDE9] pb-4">
               <span className="font-mono text-sm font-semibold tabular-nums text-[#1B3B2B]">
                 Câu {currentIdx + 1} / {examItems.length}
@@ -728,7 +728,7 @@ export const ExamScreen: React.FC = () => {
                         [currentItem.question.id]: opt.displayLabel,
                       }))
                     }
-                    className={`flex w-full items-start gap-3.5 rounded-xl border p-4 text-left transition ${
+                    className={`flex min-h-[52px] w-full items-start gap-3 rounded-xl border p-3.5 text-left transition sm:gap-3.5 sm:p-4 ${
                       isSelected
                         ? 'border-[#1B3B2B] bg-[#E7EDE9]/70 text-[#142018]'
                         : 'border-[#DDE2DC] bg-white text-[#142018] hover:border-[#1B3B2B] hover:bg-[#FAFBFA]'
@@ -743,18 +743,20 @@ export const ExamScreen: React.FC = () => {
                     >
                       {opt.displayLabel}
                     </span>
-                    <span className="flex-1 pt-0.5 text-sm leading-relaxed">{opt.content}</span>
+                    <span className="flex-1 pt-0.5 text-[15px] leading-relaxed sm:text-sm">
+                      {opt.content}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#E7EDE9] pt-5">
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E7EDE9] pt-4 sm:mt-6 sm:pt-5">
               <button
                 type="button"
                 disabled={currentIdx === 0}
                 onClick={() => setCurrentIdx((i) => i - 1)}
-                className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#DDE2DC] bg-white px-4 py-2 text-sm font-medium text-[#334139] hover:bg-[#F5F6F3] disabled:opacity-40"
+                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#DDE2DC] bg-white px-4 py-2 text-sm font-semibold text-[#334139] hover:bg-[#F5F6F3] disabled:opacity-40 sm:flex-initial"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Câu trước
@@ -764,7 +766,7 @@ export const ExamScreen: React.FC = () => {
                 type="button"
                 disabled={currentIdx >= examItems.length - 1}
                 onClick={() => setCurrentIdx((i) => i + 1)}
-                className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#1B3B2B] px-5 py-2 text-sm font-semibold text-white hover:bg-[#132A1E] disabled:opacity-40"
+                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1B3B2B] px-5 py-2 text-sm font-semibold text-white hover:bg-[#132A1E] disabled:opacity-40 sm:flex-initial"
               >
                 Câu tiếp theo
                 <ArrowRight className="h-4 w-4" />
@@ -772,13 +774,13 @@ export const ExamScreen: React.FC = () => {
             </div>
           </section>
 
-          <aside className="rounded-xl border border-[#DDE2DC] bg-white p-5 lg:col-span-4">
+          <aside className="rounded-xl border border-[#DDE2DC] bg-white p-4 sm:p-5 lg:col-span-4">
             <h3 className="text-sm font-bold text-[#142018]">Bảng theo dõi câu hỏi</h3>
             <p className="mt-1 text-xs text-[#4B5B51]">
               Ô màu xanh là câu đã chọn phương án trả lời
             </p>
 
-            <div className="mt-4 grid grid-cols-5 gap-2">
+            <div className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-8 lg:grid-cols-5">
               {examItems.map((item, idx) => {
                 const answered = Boolean(answersMap[item.question.id]);
                 const isCurrent = idx === currentIdx;
@@ -787,7 +789,7 @@ export const ExamScreen: React.FC = () => {
                     key={item.question.id}
                     type="button"
                     onClick={() => setCurrentIdx(idx)}
-                    className={`h-10 rounded-lg border font-mono text-xs font-semibold tabular-nums transition ${
+                    className={`min-h-[44px] rounded-lg border font-mono text-xs font-semibold tabular-nums transition ${
                       answered
                         ? 'border-[#1B3B2B] bg-[#1B3B2B] text-white'
                         : 'border-[#DDE2DC] bg-[#F5F6F3] text-[#334139] hover:border-[#1B3B2B]'
@@ -799,12 +801,12 @@ export const ExamScreen: React.FC = () => {
               })}
             </div>
 
-            <div className="mt-6 border-t border-[#E7EDE9] pt-4">
+            <div className="mt-5 border-t border-[#E7EDE9] pt-4">
               <button
                 type="button"
                 disabled={submitting}
                 onClick={() => setConfirmSubmitOpen(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1B3B2B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#132A1E]"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#132A1E]"
               >
                 <Send className="h-4 w-4" />
                 Nộp bài kiểm tra

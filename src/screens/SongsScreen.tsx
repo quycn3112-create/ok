@@ -550,7 +550,7 @@ export const SongsScreen: React.FC = () => {
                       setActiveSongId(song.id);
                     }
                   }}
-                  className={`gpu-layer app-tile group relative flex min-h-[196px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-5 text-left text-white shadow-lg transition-shadow hover:shadow-2xl ${palette.bg} ${palette.border}`}
+                  className={`gpu-layer app-tile group relative flex min-h-[156px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-4 text-left text-white shadow-lg transition-shadow hover:shadow-2xl sm:min-h-[196px] sm:p-5 ${palette.bg} ${palette.border}`}
                 >
                   <span
                     aria-hidden="true"
@@ -625,14 +625,14 @@ export const SongsScreen: React.FC = () => {
   // ==================== VIEW 2: FULL-WIDTH KARAOKE PLAYER & LYRICS ====================
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-[#DDE2DC] bg-white p-4 sm:p-6">
-        <div className="rounded-xl border border-[#115E59]/30 bg-gradient-to-r from-[#134E4A] via-[#0F766E] to-[#115E59] p-4 text-white shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-[#DDE2DC] bg-white p-2.5 sm:p-6">
+        <div className="rounded-xl border border-[#115E59]/30 bg-gradient-to-r from-[#134E4A] via-[#0F766E] to-[#115E59] p-3 text-white shadow-sm sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <span className="inline-block rounded bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FDE68A]">
                 {activeSong.categoryName}
               </span>
-              <h1 className="mt-1.5 text-xl font-bold text-[#FFFDF2] sm:text-2xl">
+              <h1 className="mt-1.5 text-lg font-bold text-[#FFFDF2] sm:text-2xl">
                 {activeSong.title}
               </h1>
               <p className="mt-0.5 text-xs text-[#CCFBF1] sm:text-sm">
@@ -646,16 +646,16 @@ export const SongsScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleTogglePlayPause}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#F2C94C] px-3.5 py-2 text-xs font-bold text-[#142018] shadow transition hover:bg-[#FFE082]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#F2C94C] px-4 py-2 text-xs font-bold text-[#142018] shadow transition hover:bg-[#FFE082]"
                   >
                     {isPlaying ? (
                       <>
-                        <Pause className="h-3.5 w-3.5" />
+                        <Pause className="h-4 w-4" />
                         Tạm dừng
                       </>
                     ) : (
                       <>
-                        <Play className="h-3.5 w-3.5" />
+                        <Play className="h-4 w-4" />
                         Phát Karaoke
                       </>
                     )}
@@ -663,16 +663,16 @@ export const SongsScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleToggleMute}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-black/30 px-3 py-2 text-xs font-semibold text-[#FFE999] transition hover:bg-black/45"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-black/30 px-3.5 py-2 text-xs font-semibold text-[#FFE999] transition hover:bg-black/45"
                   >
                     {isMuted ? (
                       <>
-                        <VolumeX className="h-3.5 w-3.5 text-red-300" />
+                        <VolumeX className="h-4 w-4 text-red-300" />
                         Đã tắt tiếng
                       </>
                     ) : (
                       <>
-                        <Volume2 className="h-3.5 w-3.5 text-[#86EFAC]" />
+                        <Volume2 className="h-4 w-4 text-[#86EFAC]" />
                         Có tiếng
                       </>
                     )}
@@ -718,7 +718,7 @@ export const SongsScreen: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl bg-black/30 p-3 sm:p-4">
+          <div className="mt-3 rounded-xl bg-black/30 p-2 sm:mt-4 sm:p-4">
             {activeAudioSrc ? (
               activeMediaIsVideo ? (
                 <div className="space-y-2.5">

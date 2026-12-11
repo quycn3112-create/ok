@@ -143,7 +143,7 @@ export const HistoryScreen: React.FC = () => {
                     setSelectedResultId(res.id);
                     setScreen('learner_result');
                   }}
-                  className={`group relative flex min-h-[196px] flex-col justify-between overflow-hidden rounded-2xl border-2 p-5 text-left text-white shadow-lg transition-shadow hover:shadow-2xl ${
+                  className={`group relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-2xl border-2 p-4 text-left text-white shadow-lg transition-shadow hover:shadow-2xl sm:min-h-[196px] sm:p-5 ${
                     passed
                       ? 'border-[#F2C94C] bg-gradient-to-br from-[#14532D] via-[#166534] to-[#0F2D1E]'
                       : 'border-[#FDE68A] bg-gradient-to-br from-[#92400E] via-[#B45309] to-[#78350F]'
@@ -167,9 +167,6 @@ export const HistoryScreen: React.FC = () => {
                     <h3 className="line-clamp-2 text-base font-bold leading-snug text-[#FFFDF2] sm:text-lg">
                       {res.examTitle}
                     </h3>
-                    <p className="mt-1 truncate text-xs text-white/85">
-                      {res.userRank} {res.userFullName} · {res.userUnit}
-                    </p>
                   </div>
 
                   <div className="relative z-10 space-y-1.5 border-t border-white/15 pt-3 text-xs text-white/85">

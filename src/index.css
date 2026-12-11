@@ -30,7 +30,8 @@
   body {
     overscroll-behavior: none;
     touch-action: manipulation;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    min-height: 100dvh;
+    -webkit-overflow-scrolling: touch;
   }
 
   button,
@@ -38,6 +39,8 @@
   [role="button"] {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .tabular-nums {
@@ -49,7 +52,7 @@
   }
 }
 
-/* GPU-composited animations guaranteed to run smoothly in PWA, Android WebView, iOS, and Desktop wrappers */
+/* GPU-composited animations optimized for Android WebView (transform & opacity only) */
 @keyframes gold-shimmer {
   0% {
     transform: translate3d(-145%, 0, 0) skewX(-18deg);
@@ -64,23 +67,14 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-@keyframes pulse-gold-ring {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(242, 201, 76, 0.38), 0 18px 42px rgba(127, 29, 29, 0.38);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(242, 201, 76, 0), 0 22px 50px rgba(127, 29, 29, 0.46);
+    transform: translate3d(0, -5px, 0);
   }
 }
 
 @keyframes subtle-pop {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.97);
+    transform: translate3d(0, 8px, 0) scale(0.98);
   }
   100% {
     opacity: 1;
@@ -92,35 +86,29 @@
   transform: translateZ(0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  will-change: transform, opacity;
 }
 
 .animate-gold-shimmer {
-  animation: gold-shimmer 3.2s ease-in-out infinite;
+  animation: gold-shimmer 3.6s ease-in-out infinite;
   will-change: transform;
   backface-visibility: hidden;
 }
 
 .animate-soft-float {
-  animation: soft-float 4s ease-in-out infinite;
+  animation: soft-float 4.2s ease-in-out infinite;
   will-change: transform;
   backface-visibility: hidden;
 }
 
-.animate-pulse-gold {
-  animation: pulse-gold-ring 3s ease-in-out infinite;
-}
-
 .animate-subtle-pop {
-  animation: subtle-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: subtle-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .app-tile {
   transform: translateZ(0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  will-change: transform;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
 }
 
 .app-tile:active {
@@ -128,10 +116,22 @@
 }
 
 .app-safe-top {
-  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  padding-top: max(0.65rem, env(safe-area-inset-top, 0px));
+}
+
+.app-safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
 }
 
 .app-backdrop {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gold-shimmer,
+  .animate-soft-float,
+  .animate-subtle-pop {
+    animation: none;
+  }
 }
