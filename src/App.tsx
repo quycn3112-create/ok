@@ -5,19 +5,16 @@ import { MilitaryEmblem } from './components/MilitaryEmblem';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { AppProvider, type AppScreen, useApp } from './context/AppContext';
 import { useOnlineStatus } from './hooks/usePWAInstall';
-import { AdminBackupScreen } from './screens/AdminBackupScreen';
-import { AdminCategoriesScreen } from './screens/AdminCategoriesScreen';
-import { AdminLessonsScreen } from './screens/AdminLessonsScreen';
-import { AdminQuestionsScreen } from './screens/AdminQuestionsScreen';
-import { EditorHubScreen } from './screens/EditorHubScreen';
 import { ExamResultScreen } from './screens/ExamResultScreen';
 import { ExamScreen } from './screens/ExamScreen';
 import { HistoryScreen } from './screens/HistoryScreen';
 import { LearnerDashboardScreen } from './screens/LearnerDashboardScreen';
 import { SongsScreen } from './screens/SongsScreen';
 import { StudyPracticeScreen } from './screens/StudyPracticeScreen';
+import { TraditionScreen } from './screens/TraditionScreen';
 import { VideoScreen } from './screens/VideoScreen';
 import { WelcomeSplashScreen } from './screens/WelcomeSplashScreen';
+import { playBackSound } from './utils/soundEffects';
 
 declare global {
   interface Window {
@@ -29,12 +26,12 @@ declare global {
 }
 
 const SCREEN_TITLES: Partial<Record<AppScreen, string>> = {
-  learner_study: '1. ÔN TẬP',
-  learner_exam: '2. KIỂM TRA THEO CÁC BÀI',
-  learner_songs: '3. HÁT CÙNG CHIẾN SĨ',
-  learner_video: '4. XEM VIDEO BỔ TRỢ',
-  learner_history: '5. LƯU TRỮ KẾT QUẢ',
-  editor_hub: '6. CHỈNH SỬA',
+  learner_tradition: '1. TRUYỀN THỐNG LỮ ĐOÀN, QUÂN KHU',
+  learner_study: '2. ÔN TẬP GIÁO DỤC CHÍNH TRỊ',
+  learner_exam: '3. KIỂM TRA GIÁO DỤC CHÍNH TRỊ',
+  learner_songs: '4. 15 BÀI HÁT QUY ĐỊNH',
+  learner_video: '5. 5 ĐIỆU VŨ TRONG SINH HOẠT TẬP THỂ',
+  learner_history: '6. LƯU TRỮ KẾT QUẢ',
   learner_result: 'CHI TIẾT ĐIỂM KIỂM TRA',
 };
 
@@ -46,22 +43,14 @@ const AppWorkspace: React.FC = () => {
     setScreen,
     hasEnteredApp,
     setHasEnteredApp,
-    activeStudyCategoryId,
-    setActiveStudyCategoryId,
     activeStudyLessonId,
     setActiveStudyLessonId,
-    activeExamScope,
-    setActiveExamScope,
     activeExamInProgress,
     triggerExamBackSignal,
     activeSongId,
     setActiveSongId,
     activeVideoId,
     setActiveVideoId,
-    activeEditorTab,
-    setActiveEditorTab,
-    selectedEditorCategoryId,
-    setSelectedEditorCategoryId,
   } = useApp();
 
   const isOnline = useOnlineStatus();
@@ -70,25 +59,13 @@ const AppWorkspace: React.FC = () => {
   );
 
   const handleSingleBack = useCallback(() => {
-    if (screen === 'learner_study') {
-      if (activeStudyLessonId !== 0) {
-        setActiveStudyLessonId(0);
-        return;
-      }
-      if (activeStudyCategoryId > 0) {
-        setActiveStudyCategoryId(0);
-        return;
-      }
+    if (screen === 'learner_study' && activeStudyLessonId !== 0) {
+      setActiveStudyLessonId(0);
+      return;
     }
-    if (screen === 'learner_exam') {
-      if (activeExamInProgress) {
-        triggerExamBackSignal();
-        return;
-      }
-      if (activeExamScope !== null) {
-        setActiveExamScope(null);
-        return;
-      }
+    if (screen === 'learner_exam' && activeExamInProgress) {
+      triggerExamBackSignal();
+      return;
     }
     if (screen === 'learner_songs' && activeSongId > 0) {
       setActiveSongId(0);
@@ -102,38 +79,18 @@ const AppWorkspace: React.FC = () => {
       setScreen('learner_history');
       return;
     }
-    if (
-      screen === 'editor_hub' &&
-      activeEditorTab === 'study' &&
-      selectedEditorCategoryId !== null
-    ) {
-      setSelectedEditorCategoryId(null);
-      return;
-    }
-    if (screen === 'editor_hub' && activeEditorTab !== null) {
-      setActiveEditorTab(null);
-      return;
-    }
 
     setScreen('learner_dashboard');
   }, [
     screen,
     activeStudyLessonId,
     setActiveStudyLessonId,
-    activeStudyCategoryId,
-    setActiveStudyCategoryId,
     activeExamInProgress,
     triggerExamBackSignal,
-    activeExamScope,
-    setActiveExamScope,
     activeSongId,
     setActiveSongId,
     activeVideoId,
     setActiveVideoId,
-    activeEditorTab,
-    setActiveEditorTab,
-    selectedEditorCategoryId,
-    setSelectedEditorCategoryId,
     setScreen,
   ]);
 
@@ -161,7 +118,7 @@ const AppWorkspace: React.FC = () => {
         <div className="animate-subtle-pop text-center">
           <MilitaryEmblem className="animate-soft-float mx-auto h-14 w-14" />
           <p className="mt-4 text-base font-bold text-[#1B3B2B]">
-            PHẦN MỀM BỔ TRỢ HỌC TẬP CHÍNH TRỊ
+            PHẦN MỀM SỔ TAY ĐIỆN TỬ CHO HẠ SĨ QUAN, BINH SĨ
           </p>
           <p className="mt-1 text-sm text-[#4B5B51]">
             Đang khởi tạo dữ liệu ngoại tuyến...
@@ -183,32 +140,16 @@ const AppWorkspace: React.FC = () => {
   }
 
   let backLabel = 'Quay lại';
-  if (screen === 'learner_study') {
-    if (activeStudyLessonId !== 0) {
-      backLabel = 'Quay lại chủ đề';
-    } else if (activeStudyCategoryId > 0) {
-      backLabel = 'Danh sách chủ đề';
-    }
-  } else if (screen === 'learner_exam') {
-    if (activeExamInProgress) {
-      backLabel = 'Hủy bài thi';
-    } else if (activeExamScope !== null) {
-      backLabel = 'Chọn bài thi';
-    }
+  if (screen === 'learner_study' && activeStudyLessonId !== 0) {
+    backLabel = 'Danh sách bài học';
+  } else if (screen === 'learner_exam' && activeExamInProgress) {
+    backLabel = 'Hủy bài thi';
   } else if (screen === 'learner_songs' && activeSongId > 0) {
     backLabel = 'Danh sách bài hát';
   } else if (screen === 'learner_video' && activeVideoId > 0) {
-    backLabel = 'Danh sách video';
+    backLabel = 'Danh sách điệu vũ';
   } else if (screen === 'learner_result') {
     backLabel = 'Kết quả đã lưu';
-  } else if (
-    screen === 'editor_hub' &&
-    activeEditorTab === 'study' &&
-    selectedEditorCategoryId !== null
-  ) {
-    backLabel = 'Danh sách chủ đề';
-  } else if (screen === 'editor_hub' && activeEditorTab !== null) {
-    backLabel = '6. Chỉnh sửa';
   }
 
   const rootViewKey = !hasEnteredApp
@@ -260,7 +201,10 @@ const AppWorkspace: React.FC = () => {
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.95 }}
-                onClick={handleSingleBack}
+                onClick={() => {
+                  playBackSound();
+                  handleSingleBack();
+                }}
                 className="flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-lg border border-[#FDE68A]/60 bg-black/20 px-3 py-1.5 text-xs font-bold text-[#FFE999] transition hover:bg-black/35 sm:px-3.5 sm:text-sm"
               >
                 <ArrowLeft className="h-4 w-4 shrink-0" />
@@ -269,7 +213,7 @@ const AppWorkspace: React.FC = () => {
               </motion.button>
 
               <p className="min-w-0 flex-1 truncate text-center text-xs font-bold tracking-wide text-[#FFFDF2] sm:text-base">
-                {SCREEN_TITLES[screen] ?? 'HỌC TẬP CHÍNH TRỊ'}
+                {SCREEN_TITLES[screen] ?? 'SỔ TAY ĐIỆN TỬ CHO HẠ SĨ QUAN, BINH SĨ'}
               </p>
 
               <div className="flex shrink-0 items-center justify-end sm:min-w-[90px]">
@@ -293,12 +237,7 @@ const AppWorkspace: React.FC = () => {
                   {screen === 'learner_history' && <HistoryScreen />}
                   {screen === 'learner_songs' && <SongsScreen />}
                   {screen === 'learner_video' && <VideoScreen />}
-                  {screen === 'editor_hub' && <EditorHubScreen />}
-
-                  {screen === 'admin_categories' && <AdminCategoriesScreen />}
-                  {screen === 'admin_lessons' && <AdminLessonsScreen />}
-                  {screen === 'admin_questions' && <AdminQuestionsScreen />}
-                  {screen === 'admin_backup' && <AdminBackupScreen />}
+                  {screen === 'learner_tradition' && <TraditionScreen />}
                 </motion.div>
               </AnimatePresence>
             </main>

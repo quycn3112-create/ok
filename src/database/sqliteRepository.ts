@@ -245,11 +245,233 @@ export class SqliteRepository {
     const catCount = this.queryScalarNumber('SELECT COUNT(*) AS cnt FROM categories');
     const vidCount = this.queryScalarNumber('SELECT COUNT(*) AS cnt FROM videos');
     const songCount = this.queryScalarNumber('SELECT COUNT(*) AS cnt FROM songs');
-    if (catCount === 0) {
+    if (catCount === 0 || !this.getSetting('political_12_lessons_migrated_v1')) {
       await this.seedSampleData();
+      await this.setSetting('political_12_lessons_migrated_v1', '1');
     }
     if (vidCount === 0) {
       await this.seedBuiltinVideos();
+    } else {
+      if (!this.getSetting('five_dances_migrated_v1')) {
+        this.db.run(
+          `DELETE FROM videos
+           WHERE source_type = 'builtin'
+             AND (source_url LIKE '/videos/bai_giang_%')`
+        );
+        const existingDances = this.queryScalarNumber(
+          `SELECT COUNT(*) AS cnt FROM videos WHERE LOWER(title) LIKE '%vũ điệu%'`
+        );
+        if (existingDances === 0) {
+          await this.seedBuiltinVideos();
+        }
+        await this.setSetting('five_dances_migrated_v1', '1');
+      }
+
+      let videosChanged = false;
+
+      // Auto-upgrade Dance #1 ("Vũ điệu Niềm tin") with official MP4 video
+      const dance1VideoUrl =
+        '/assets/aistudio/V___i_u_Ni_m_Tin_NH_C_NH_Y_CHU_N_ff830d01.mp4';
+      const dance1Description =
+        'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nGiai điệu hào hùng, sôi nổi trên nền nhạc Vì nhân dân quên mình, thể hiện niềm tin son sắt của cán bộ, chiến sĩ đối với Đảng, Tổ quốc và Nhân dân.\n\n• Đội hình: Hàng ngang, khối tập thể chuyển hóa đội hình chữ V chiến thắng đầy khí thế.\n• Động tác trọng tâm: Đặt tay lên ngực, giơ tay quyết tâm, bước tiến – lùi đồng đều, dứt khoát theo nhịp hành khúc hiện đại.';
+
+      const firstVideoRows = this.queryRows(
+        `SELECT id, title, source_url, blob_key FROM videos ORDER BY id ASC LIMIT 1 OFFSET 0`
+      );
+      if (firstVideoRows.length > 0) {
+        const first = firstVideoRows[0];
+        const firstId = Number(first.id);
+        const firstTitle = String(first.title ?? '');
+        const firstUrl = String(first.source_url ?? '');
+        const firstHasBlob = Boolean(first.blob_key);
+
+        if (firstHasBlob || firstUrl !== dance1VideoUrl || !firstTitle.toLowerCase().includes('niềm tin')) {
+          this.db.run(
+            `UPDATE videos
+             SET title = '1. Vũ điệu Niềm tin',
+                 category_name = '5 điệu vũ trong sinh hoạt tập thể',
+                 description = ?,
+                 duration_label = '04:50',
+                 source_type = 'builtin',
+                 source_url = ?,
+                 blob_key = NULL
+             WHERE id = ?`,
+            [dance1Description, dance1VideoUrl, firstId]
+          );
+          videosChanged = true;
+        }
+      } else {
+        this.db.run(
+          `INSERT INTO videos (title, category_name, description, duration_label, source_type, source_url, blob_key, created_at)
+           VALUES ('1. Vũ điệu Niềm tin', '5 điệu vũ trong sinh hoạt tập thể', ?, '04:50', 'builtin', ?, NULL, ?)`,
+          [dance1Description, dance1VideoUrl, nowIso()]
+        );
+        videosChanged = true;
+      }
+
+      // Auto-upgrade Dance #2 ("Vũ điệu Quân dân") with official MP4 video
+      const dance2VideoUrl =
+        '/assets/aistudio/B_i_2_V___i_u_qu_n_d_n_nh_c_m_a_chu_n_eed7c9ac.mp4';
+      const dance2Description =
+        'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nNhịp 4/4 sôi nổi, ấm áp, tôn vinh tình đoàn kết gắn bó máu thịt "quân với dân như cá với nước" trên nền nhạc Giải phóng Điện Biên.\n\n• Đội hình: Vòng tròn lớn hoặc kết hợp đơn vị với đoàn viên thanh niên địa phương.\n• Động tác trọng tâm: Bước tiến – lùi nhịp nhàng, xoay giao lưu theo cặp, vỗ tay và nắm tay mở vòng tạo không khí đoàn kết, phấn khởi trong sinh hoạt tập thể.';
+      const secondVideoRows = this.queryRows(
+        `SELECT id, title, source_url, blob_key FROM videos ORDER BY id ASC LIMIT 1 OFFSET 1`
+      );
+
+      if (secondVideoRows.length > 0) {
+        const second = secondVideoRows[0];
+        const secondId = Number(second.id);
+        const secondTitle = String(second.title ?? '');
+        const secondUrl = String(second.source_url ?? '');
+        const secondHasBlob = Boolean(second.blob_key);
+
+        if (secondHasBlob || secondUrl !== dance2VideoUrl || !secondTitle.toLowerCase().includes('quân dân')) {
+          this.db.run(
+            `UPDATE videos
+             SET title = '2. Vũ điệu Quân dân',
+                 category_name = '5 điệu vũ trong sinh hoạt tập thể',
+                 description = ?,
+                 duration_label = '04:27',
+                 source_type = 'builtin',
+                 source_url = ?,
+                 blob_key = NULL
+             WHERE id = ?`,
+            [dance2Description, dance2VideoUrl, secondId]
+          );
+          videosChanged = true;
+        }
+      } else {
+        this.db.run(
+          `INSERT INTO videos (title, category_name, description, duration_label, source_type, source_url, blob_key, created_at)
+           VALUES ('2. Vũ điệu Quân dân', '5 điệu vũ trong sinh hoạt tập thể', ?, '04:27', 'builtin', ?, NULL, ?)`,
+          [dance2Description, dance2VideoUrl, nowIso()]
+        );
+        videosChanged = true;
+      }
+
+      // Auto-upgrade Dance #3 ("Vũ điệu Hành quân") with official MP4 video
+      const dance3VideoUrl =
+        '/assets/aistudio/B_i_3_V___i_u_H_nh_Qu_n_NH_C_CHU_N_2b088b53.mp4';
+      const dance3Description =
+        'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nNhịp hành khúc khỏe khoắn, rộn ràng trên nền liên khúc Trái tim chiến sĩ, Cuộc đời vẫn đẹp sao và Ước mơ chiến sĩ, tái hiện bước chân hành quân rèn luyện và khí thế xung kích của bộ đội.\n\n• Đội hình: Khối tập thể kết hợp đội hình di chuyển hành quân đồng đều.\n• Động tác trọng tâm: Đánh tay dứt khoát theo nhịp bước đều, kết hợp nhún gối, vươn vai và bước ngang đồng loạt đầy sức sống.';
+
+      const thirdVideoRows = this.queryRows(
+        `SELECT id, title, source_url, blob_key FROM videos ORDER BY id ASC LIMIT 1 OFFSET 2`
+      );
+      if (thirdVideoRows.length > 0) {
+        const third = thirdVideoRows[0];
+        const thirdId = Number(third.id);
+        const thirdTitle = String(third.title ?? '');
+        const thirdUrl = String(third.source_url ?? '');
+        const thirdHasBlob = Boolean(third.blob_key);
+
+        if (thirdHasBlob || thirdUrl !== dance3VideoUrl || !thirdTitle.toLowerCase().includes('hành quân')) {
+          this.db.run(
+            `UPDATE videos
+             SET title = '3. Vũ điệu Hành quân',
+                 category_name = '5 điệu vũ trong sinh hoạt tập thể',
+                 description = ?,
+                 duration_label = '03:26',
+                 source_type = 'builtin',
+                 source_url = ?,
+                 blob_key = NULL
+             WHERE id = ?`,
+            [dance3Description, dance3VideoUrl, thirdId]
+          );
+          videosChanged = true;
+        }
+      } else {
+        this.db.run(
+          `INSERT INTO videos (title, category_name, description, duration_label, source_type, source_url, blob_key, created_at)
+           VALUES ('3. Vũ điệu Hành quân', '5 điệu vũ trong sinh hoạt tập thể', ?, '03:26', 'builtin', ?, NULL, ?)`,
+          [dance3Description, dance3VideoUrl, nowIso()]
+        );
+        videosChanged = true;
+      }
+
+      // Auto-upgrade Dance #4 ("Vũ điệu Lính trẻ") with official MP4 video
+      const dance4VideoUrl =
+        '/assets/aistudio/B_i_4_V___i_u_L_nh_tr__NH_C_NH_Y_CHU_N_7fdba271.mp4';
+      const dance4Description =
+        'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nGiai điệu sôi động, trẻ trung trên nền nhạc Thanh niên làm theo lời Bác và Lời hiệu triệu trái tim, khắc họa bản lĩnh, tinh thần xung kích và sức trẻ của cán bộ, chiến sĩ trong đơn vị.\n\n• Đội hình: Hai khối tập thể mở rộng chuyển hóa thành hai vòng tròn giao lưu.\n• Động tác trọng tâm: Bước nhảy mạnh mẽ, vươn tay cao, xoay chuyển đội hình linh hoạt và vỗ tay phối hợp theo nhịp hiện đại.';
+
+      const fourthVideoRows = this.queryRows(
+        `SELECT id, title, source_url, blob_key FROM videos ORDER BY id ASC LIMIT 1 OFFSET 3`
+      );
+      if (fourthVideoRows.length > 0) {
+        const fourth = fourthVideoRows[0];
+        const fourthId = Number(fourth.id);
+        const fourthTitle = String(fourth.title ?? '');
+        const fourthUrl = String(fourth.source_url ?? '');
+        const fourthHasBlob = Boolean(fourth.blob_key);
+
+        if (fourthHasBlob || fourthUrl !== dance4VideoUrl || !fourthTitle.toLowerCase().includes('lính trẻ')) {
+          this.db.run(
+            `UPDATE videos
+             SET title = '4. Vũ điệu Lính trẻ',
+                 category_name = '5 điệu vũ trong sinh hoạt tập thể',
+                 description = ?,
+                 duration_label = '04:57',
+                 source_type = 'builtin',
+                 source_url = ?,
+                 blob_key = NULL
+             WHERE id = ?`,
+            [dance4Description, dance4VideoUrl, fourthId]
+          );
+          videosChanged = true;
+        }
+      } else {
+        this.db.run(
+          `INSERT INTO videos (title, category_name, description, duration_label, source_type, source_url, blob_key, created_at)
+           VALUES ('4. Vũ điệu Lính trẻ', '5 điệu vũ trong sinh hoạt tập thể', ?, '04:57', 'builtin', ?, NULL, ?)`,
+          [dance4Description, dance4VideoUrl, nowIso()]
+        );
+        videosChanged = true;
+      }
+
+      // Auto-upgrade Dance #5 ("Vũ điệu Hòa bình") with official MP4 video
+      const dance5VideoUrl =
+        '/assets/aistudio/B_i_5_V___i_u_h_a_b_nh_NH_C_NH_Y_CHU_N_36d82e31.mp4';
+      const dance5Description =
+        'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nLiên khúc sôi nổi, hào hùng trên nền nhạc Nối vòng tay lớn, Hát mãi khúc quân hành và Như có Bác Hồ trong ngày vui đại thắng, lan tỏa khát vọng hòa bình, đoàn kết và hữu nghị.\n\n• Đội hình: Hàng ngang tập thể mở rộng kết hợp vòng tròn giao lưu.\n• Động tác trọng tâm: Bước nhảy đồng đều, khỏe khoắn kết hợp vươn tay cao, tạo hình trái tim và vẫy tay hòa bình đầy khí thế.';
+
+      const fifthVideoRows = this.queryRows(
+        `SELECT id, title, source_url, blob_key FROM videos ORDER BY id ASC LIMIT 1 OFFSET 4`
+      );
+      if (fifthVideoRows.length > 0) {
+        const fifth = fifthVideoRows[0];
+        const fifthId = Number(fifth.id);
+        const fifthTitle = String(fifth.title ?? '');
+        const fifthUrl = String(fifth.source_url ?? '');
+        const fifthHasBlob = Boolean(fifth.blob_key);
+
+        if (fifthHasBlob || fifthUrl !== dance5VideoUrl || !fifthTitle.toLowerCase().includes('hòa bình')) {
+          this.db.run(
+            `UPDATE videos
+             SET title = '5. Vũ điệu Hòa bình',
+                 category_name = '5 điệu vũ trong sinh hoạt tập thể',
+                 description = ?,
+                 duration_label = '05:14',
+                 source_type = 'builtin',
+                 source_url = ?,
+                 blob_key = NULL
+             WHERE id = ?`,
+            [dance5Description, dance5VideoUrl, fifthId]
+          );
+          videosChanged = true;
+        }
+      } else {
+        this.db.run(
+          `INSERT INTO videos (title, category_name, description, duration_label, source_type, source_url, blob_key, created_at)
+           VALUES ('5. Vũ điệu Hòa bình', '5 điệu vũ trong sinh hoạt tập thể', ?, '05:14', 'builtin', ?, NULL, ?)`,
+          [dance5Description, dance5VideoUrl, nowIso()]
+        );
+        videosChanged = true;
+      }
+
+      if (videosChanged) {
+        await this.persist();
+      }
     }
     if (songCount === 0) {
       await this.seedBuiltinSongs();
@@ -1253,34 +1475,62 @@ export class SqliteRepository {
 
   async seedBuiltinVideos(): Promise<void> {
     const now = nowIso();
-    const builtinVideos = [
+    const fiveDances = [
       {
-        title: 'Bài giảng 1: Bản chất và truyền thống Quân đội nhân dân Việt Nam',
-        categoryName: 'Nhận thức về Đảng, Tổ quốc và Quân đội',
+        title: '1. Vũ điệu Niềm tin',
+        categoryName: '5 điệu vũ trong sinh hoạt tập thể',
         description:
-          'Tóm tắt nguyên tắc Đảng lãnh đạo tuyệt đối, trực tiếp về mọi mặt và 3 chức năng cơ bản của Quân đội nhân dân Việt Nam.',
-        durationLabel: '00:12',
+          'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nGiai điệu hào hùng, sôi nổi trên nền nhạc Vì nhân dân quên mình, thể hiện niềm tin son sắt của cán bộ, chiến sĩ đối với Đảng, Tổ quốc và Nhân dân.\n\n• Đội hình: Hàng ngang, khối tập thể chuyển hóa đội hình chữ V chiến thắng đầy khí thế.\n• Động tác trọng tâm: Đặt tay lên ngực, giơ tay quyết tâm, bước tiến – lùi đồng đều, dứt khoát theo nhịp hành khúc hiện đại.',
+        durationLabel: '04:50',
         sourceType: 'builtin',
-        sourceUrl: '/videos/bai_giang_truyen_thong_qdnd.mp4',
+        sourceUrl: '/assets/aistudio/V___i_u_Ni_m_Tin_NH_C_NH_Y_CHU_N_ff830d01.mp4',
       },
       {
-        title: 'Bài giảng 2: Lễ tiết tác phong và Kỷ luật tự giác, nghiêm minh',
-        categoryName: 'Điều lệnh quản lý bộ đội và Kỷ luật Quân đội',
+        title: '2. Vũ điệu Quân dân',
+        categoryName: '5 điệu vũ trong sinh hoạt tập thể',
         description:
-          'Nội dung trọng tâm về chào hỏi, xưng hô quân nhân và 11 chế độ trong ngày tại đơn vị cơ sở.',
-        durationLabel: '00:12',
+          'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nNhịp 4/4 sôi nổi, ấm áp, tôn vinh tình đoàn kết gắn bó máu thịt "quân với dân như cá với nước" trên nền nhạc Giải phóng Điện Biên.\n\n• Đội hình: Vòng tròn lớn hoặc kết hợp đơn vị với đoàn viên thanh niên địa phương.\n• Động tác trọng tâm: Bước tiến – lùi nhịp nhàng, xoay giao lưu theo cặp, vỗ tay và nắm tay mở vòng tạo không khí đoàn kết, phấn khởi trong sinh hoạt tập thể.',
+        durationLabel: '04:27',
         sourceType: 'builtin',
-        sourceUrl: '/videos/bai_giang_ky_luat_quan_doi.mp4',
+        sourceUrl: '/assets/aistudio/B_i_2_V___i_u_qu_n_d_n_nh_c_m_a_chu_n_eed7c9ac.mp4',
+      },
+      {
+        title: '3. Vũ điệu Hành quân',
+        categoryName: '5 điệu vũ trong sinh hoạt tập thể',
+        description:
+          'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nNhịp hành khúc khỏe khoắn, rộn ràng trên nền liên khúc Trái tim chiến sĩ, Cuộc đời vẫn đẹp sao và Ước mơ chiến sĩ, tái hiện bước chân hành quân rèn luyện và khí thế xung kích của bộ đội.\n\n• Đội hình: Khối tập thể kết hợp đội hình di chuyển hành quân đồng đều.\n• Động tác trọng tâm: Đánh tay dứt khoát theo nhịp bước đều, kết hợp nhún gối, vươn vai và bước ngang đồng loạt đầy sức sống.',
+        durationLabel: '03:26',
+        sourceType: 'builtin',
+        sourceUrl: '/assets/aistudio/B_i_3_V___i_u_H_nh_Qu_n_NH_C_CHU_N_2b088b53.mp4',
+      },
+      {
+        title: '4. Vũ điệu Lính trẻ',
+        categoryName: '5 điệu vũ trong sinh hoạt tập thể',
+        description:
+          'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nGiai điệu sôi động, trẻ trung trên nền nhạc Thanh niên làm theo lời Bác và Lời hiệu triệu trái tim, khắc họa bản lĩnh, tinh thần xung kích và sức trẻ của cán bộ, chiến sĩ trong đơn vị.\n\n• Đội hình: Hai khối tập thể mở rộng chuyển hóa thành hai vòng tròn giao lưu.\n• Động tác trọng tâm: Bước nhảy mạnh mẽ, vươn tay cao, xoay chuyển đội hình linh hoạt và vỗ tay phối hợp theo nhịp hiện đại.',
+        durationLabel: '04:57',
+        sourceType: 'builtin',
+        sourceUrl: '/assets/aistudio/B_i_4_V___i_u_L_nh_tr__NH_C_NH_Y_CHU_N_7fdba271.mp4',
+      },
+      {
+        title: '5. Vũ điệu Hòa bình',
+        categoryName: '5 điệu vũ trong sinh hoạt tập thể',
+        description:
+          'Phối khí: An Hiếu • Biên đạo & Dàn dựng: Giảng viên Khoa Múa Trường Đại học VHNTQĐ • Biểu diễn: Đội hình mẫu.\n\nLiên khúc sôi nổi, hào hùng trên nền nhạc Nối vòng tay lớn, Hát mãi khúc quân hành và Như có Bác Hồ trong ngày vui đại thắng, lan tỏa khát vọng hòa bình, đoàn kết và hữu nghị.\n\n• Đội hình: Hàng ngang tập thể mở rộng kết hợp vòng tròn giao lưu.\n• Động tác trọng tâm: Bước nhảy đồng đều, khỏe khoắn kết hợp vươn tay cao, tạo hình trái tim và vẫy tay hòa bình đầy khí thế.',
+        durationLabel: '05:14',
+        sourceType: 'builtin',
+        sourceUrl: '/assets/aistudio/B_i_5_V___i_u_h_a_b_nh_NH_C_NH_Y_CHU_N_36d82e31.mp4',
       },
     ];
 
-    for (const v of builtinVideos) {
+    for (const v of fiveDances) {
       this.db.run(
         `INSERT INTO videos (title, category_name, description, duration_label, source_type, source_url, blob_key, created_at)
          VALUES (?, ?, ?, ?, ?, ?, NULL, ?)`,
         [v.title, v.categoryName, v.description, v.durationLabel, v.sourceType, v.sourceUrl, now]
       );
     }
+    await this.setSetting('five_dances_migrated_v1', '1');
     await this.persist();
   }
 
@@ -1331,12 +1581,25 @@ export class SqliteRepository {
       `UPDATE videos SET title = ?, category_name = ?, description = ? WHERE id = ?`,
       [
         input.title.trim(),
-        input.categoryName.trim() || 'Video bổ trợ',
+        input.categoryName.trim() || '5 điệu vũ trong sinh hoạt tập thể',
         input.description.trim(),
         id,
       ]
     );
     await this.persist();
+  }
+
+  async attachVideoBlob(id: number, blobKey: string, durationLabel: string): Promise<void> {
+    const rows = this.queryRows('SELECT blob_key FROM videos WHERE id = ?', [id]);
+    const oldBlobKey = rows[0]?.blob_key ? String(rows[0].blob_key) : null;
+    this.db.run(
+      `UPDATE videos SET source_type = 'local', source_url = '', blob_key = ?, duration_label = ? WHERE id = ?`,
+      [blobKey, durationLabel || 'Video Offline', id]
+    );
+    await this.persist();
+    if (oldBlobKey && oldBlobKey !== blobKey) {
+      await deleteVideoBlobFromIDB(oldBlobKey);
+    }
   }
 
   async deleteVideo(id: number): Promise<void> {
@@ -2347,7 +2610,7 @@ export class SqliteRepository {
     return {
       formatVersion: '1.0.0',
       exportedAt: nowIso(),
-      appName: 'Phần Mềm Bổ Trợ Học Tập Chính Trị',
+      appName: 'Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ',
       unitTitle: this.getSetting('unit_title') ?? DEFAULT_UNIT_TITLE,
       categories: categories.map((c) => ({
         id: c.id,

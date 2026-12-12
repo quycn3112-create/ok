@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#1B3B2B"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" stroke="#D9B44A" stroke-width="6" stroke-opacity="0.45"/>
+  <!-- Geometric military chevron base -->
+  <path d="M116 368L256 420L396 368" stroke="#D9B44A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+  <!-- Open book -->
+  <path d="M120 198C120 184 131 174 145 174H232C245 174 256 184 256 198V344C244 334 226 328 206 328H142C130 328 120 318 120 306V198Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M392 198C392 184 381 174 367 174H280C267 174 256 184 256 198V344C268 334 286 328 306 328H370C382 328 392 318 392 306V198Z" fill="#E7EDE9"/>
+  <path d="M256 196V344" stroke="#1B3B2B" stroke-width="6" stroke-linecap="round"/>
+  <line x1="150" y1="216" x2="224" y2="216" stroke="#1B3B2B" stroke-width="8" stroke-linecap="round" stroke-opacity="0.3"/>
+  <line x1="150" y1="246" x2="224" y2="246" stroke="#1B3B2B" stroke-width="8" stroke-linecap="round" stroke-opacity="0.3"/>
+  <line x1="150" y1="276" x2="210" y2="276" stroke="#1B3B2B" stroke-width="8" stroke-linecap="round" stroke-opacity="0.3"/>
+  <line x1="288" y1="216" x2="362" y2="216" stroke="#1B3B2B" stroke-width="8" stroke-linecap="round" stroke-opacity="0.3"/>
+  <line x1="288" y1="246" x2="362" y2="246" stroke="#1B3B2B" stroke-width="8" stroke-linecap="round" stroke-opacity="0.3"/>
+  <line x1="288" y1="276" x2="348" y2="276" stroke="#1B3B2B" stroke-width="8" stroke-linecap="round" stroke-opacity="0.3"/>
+  <!-- Five-pointed star above book -->
+  <path d="M256 76L273.5 117.5L318.5 121.5L284.5 151L294.5 195L256 171.8L217.5 195L227.5 151L193.5 121.5L238.5 117.5L256 76Z" fill="#D9B44A" stroke="#132A1E" stroke-width="4" stroke-linejoin="round"/>
+</svg>

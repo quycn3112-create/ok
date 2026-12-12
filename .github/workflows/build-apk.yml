@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK & Windows EXE
 
 on:
   workflow_dispatch:
@@ -9,6 +9,7 @@ on:
 
 jobs:
   build-apk:
+    name: Build Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      - name: Build web app with 15 offline karaoke videos
+      - name: Build web app (15 karaoke videos + 5 official dances offline)
         run: npm run build
 
       - name: Sync Capacitor Android project
@@ -41,11 +42,53 @@ jobs:
           ./gradlew assembleDebug --no-daemon
 
       - name: Rename output APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk OnLuyenChinhTri.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk SoTayDienTu.apk
 
-      - name: Upload OnLuyenChinhTri.apk
+      - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OnLuyenChinhTri-APK
-          path: OnLuyenChinhTri.apk
+          name: SoTayDienTu-Android-APK
+          path: SoTayDienTu.apk
+          retention-days: 30
+
+  build-exe:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app (15 karaoke videos + 5 official dances offline)
+        run: npm run build
+
+      - name: Prepare Electron offline resources
+        shell: pwsh
+        run: |
+          if (Test-Path "electron/web-dist") { Remove-Item -Recurse -Force "electron/web-dist" }
+          Copy-Item -Recurse -Force "dist" "electron/web-dist"
+          Copy-Item -Force "public/pwa-512x512.png" "electron/icon.png"
+
+      - name: Install Electron & build Windows Setup EXE
+        working-directory: electron
+        run: |
+          npm install
+          npm run dist:win
+
+      - name: Copy output EXE to root
+        shell: pwsh
+        run: Copy-Item -Force "electron/release/SoTayDienTu-Setup.exe" "SoTayDienTu-Setup.exe"
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoTayDienTu-Windows-EXE
+          path: SoTayDienTu-Setup.exe
           retention-days: 30

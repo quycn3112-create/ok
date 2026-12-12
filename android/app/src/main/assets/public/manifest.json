@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ",
+  "short_name": "Sổ Tay Điện Tử",
+  "description": "Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ hoạt động hoàn toàn offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#7F1D1D",
+  "background_color": "#FDF8E4",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

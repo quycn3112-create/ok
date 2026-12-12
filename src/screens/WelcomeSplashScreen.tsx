@@ -2,11 +2,13 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { playEnterAppSound } from '../utils/soundEffects';
 
 export const WelcomeSplashScreen: React.FC = () => {
   const { setHasEnteredApp, setScreen } = useApp();
 
   const handleEnterApp = () => {
+    playEnterAppSound();
     setScreen('learner_dashboard');
     setHasEnteredApp(true);
   };
@@ -27,13 +29,13 @@ export const WelcomeSplashScreen: React.FC = () => {
         }}
       />
 
-      {/* Top Left (Quân đội) & Top Right (Lữ đoàn 214) Balanced Logos */}
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 pt-1 sm:gap-6">
+      {/* Top Left (Quân đội), Centered Unit Heading (Quân khu 3 / Lữ đoàn 214), Top Right (Lữ đoàn 214) */}
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 pt-1 sm:gap-6">
         <motion.div
           initial={{ opacity: 0, x: -20, scale: 0.92 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="animate-soft-float flex h-20 w-20 items-center justify-center sm:h-36 sm:w-36 md:h-44 md:w-44"
+          className="animate-soft-float flex h-16 w-16 shrink-0 items-center justify-center sm:h-32 sm:w-32 md:h-40 md:w-40"
         >
           <img
             src="/assets/aistudio/logo-quan-doi-nhan-dan-viet-nam-vector-03_f6880e92.png"
@@ -43,10 +45,28 @@ export const WelcomeSplashScreen: React.FC = () => {
         </motion.div>
 
         <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="min-w-0 flex-1 text-center"
+        >
+          <p className="whitespace-nowrap text-sm font-extrabold tracking-[0.14em] text-[#8B0E0E] uppercase sm:text-2xl md:text-3xl">
+            QUÂN KHU 3
+          </p>
+          <p className="mt-0.5 whitespace-nowrap text-base font-black tracking-[0.12em] text-[#B71C1C] uppercase sm:mt-1.5 sm:text-3xl md:text-4xl">
+            LỮ ĐOÀN 214
+          </p>
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-1.5 h-[2.5px] w-20 rounded-full bg-gradient-to-r from-transparent via-[#B71C1C] to-transparent sm:mt-2.5 sm:w-44"
+          />
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, x: 20, scale: 0.92 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="animate-soft-float flex h-20 w-20 items-center justify-center sm:h-36 sm:w-36 md:h-44 md:w-44"
+          className="animate-soft-float flex h-16 w-16 shrink-0 items-center justify-center sm:h-32 sm:w-32 md:h-40 md:w-40"
         >
           <img
             src="/assets/aistudio/image_32338283.png"
@@ -77,10 +97,10 @@ export const WelcomeSplashScreen: React.FC = () => {
               PHẦN MỀM
             </span>
             <span
-              className="mt-2 block text-2xl font-bold leading-[1.35] tracking-wide text-[#FFFDF2] sm:text-5xl"
+              className="mt-2 block text-xl font-bold leading-[1.35] tracking-wide text-[#FFFDF2] sm:text-4xl"
               style={{ textShadow: '0 3px 12px rgba(0, 0, 0, 0.45)' }}
             >
-              BỔ TRỢ HỌC TẬP CHÍNH TRỊ
+              SỔ TAY ĐIỆN TỬ CHO HẠ SĨ QUAN, BINH SĨ
             </span>
             <span className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#FDE68A]/70 bg-black/20 px-5 py-2 text-xs font-bold tracking-wide text-[#FFE999] transition group-hover:bg-black/30 sm:mt-7 sm:text-sm">
               <span>Vào bảng chức năng</span>

@@ -20,13 +20,7 @@ export type AppScreen =
   | 'learner_history'
   | 'learner_songs'
   | 'learner_video'
-  | 'editor_hub'
-  | 'admin_categories'
-  | 'admin_lessons'
-  | 'admin_questions'
-  | 'admin_backup';
-
-export type EditorTab = 'study' | 'exam' | 'songs' | 'videos' | 'results';
+  | 'learner_tradition';
 
 export interface ExamScopeSelection {
   mode: ExamMode;
@@ -42,8 +36,6 @@ interface AppContextValue {
   setScreen: (screen: AppScreen) => void;
   hasEnteredApp: boolean;
   setHasEnteredApp: (val: boolean) => void;
-  isAdminMode: boolean;
-  setAdminMode: (val: boolean) => void;
   categories: Category[];
   lessons: Lesson[];
   questions: Question[];
@@ -71,12 +63,6 @@ interface AppContextValue {
   setActiveSongId: (id: number) => void;
   activeVideoId: number;
   setActiveVideoId: (id: number) => void;
-  activeEditorTab: EditorTab | null;
-  setActiveEditorTab: (tab: EditorTab | null) => void;
-  selectedEditorCategoryId: number | null;
-  setSelectedEditorCategoryId: (id: number | null) => void;
-  showAdminAuthModal: boolean;
-  setShowAdminAuthModal: (val: boolean) => void;
   refreshData: () => void;
 }
 
@@ -99,7 +85,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [initError, setInitError] = useState<string | null>(null);
   const [screen, setScreenState] = useState<AppScreen>('learner_dashboard');
   const [hasEnteredApp, setHasEnteredApp] = useState(false);
-  const [isAdminMode, setAdminMode] = useState(false);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
@@ -122,17 +107,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [examBackSignal, setExamBackSignal] = useState<number>(0);
   const [activeSongId, setActiveSongId] = useState<number>(0);
   const [activeVideoId, setActiveVideoId] = useState<number>(0);
-  const [activeEditorTab, setActiveEditorTabState] = useState<EditorTab | null>(null);
-  const [selectedEditorCategoryId, setSelectedEditorCategoryId] = useState<number | null>(null);
-
-  const setActiveEditorTab = useCallback((tab: EditorTab | null) => {
-    setActiveEditorTabState(tab);
-    if (tab === null) {
-      setSelectedEditorCategoryId(null);
-    }
-  }, []);
-
-  const [showAdminAuthModal, setShowAdminAuthModal] = useState(false);
 
   const triggerExamBackSignal = useCallback(() => {
     setExamBackSignal((prev) => prev + 1);
@@ -146,8 +120,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setActiveExamInProgress(false);
       setActiveSongId(0);
       setActiveVideoId(0);
-      setActiveEditorTabState(null);
-      setSelectedEditorCategoryId(null);
     }
     setScreenState(nextScreen);
   }, []);
@@ -204,8 +176,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setScreen,
         hasEnteredApp,
         setHasEnteredApp,
-        isAdminMode,
-        setAdminMode,
         categories,
         lessons,
         questions,
@@ -233,12 +203,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveSongId,
         activeVideoId,
         setActiveVideoId,
-        activeEditorTab,
-        setActiveEditorTab,
-        selectedEditorCategoryId,
-        setSelectedEditorCategoryId,
-        showAdminAuthModal,
-        setShowAdminAuthModal,
         refreshData,
       }}
     >

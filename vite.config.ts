@@ -50,6 +50,9 @@ export default defineConfig(() => {
           : {
               ignored: [
                 '**/android/**',
+                '**/electron/node_modules/**',
+                '**/electron/web-dist/**',
+                '**/electron/release/**',
                 '**/python_app/**',
                 '**/flutter_app/**',
                 '**/dist/**',

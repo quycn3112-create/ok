@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ôn Luyện Chính Trị</string>
-    <string name="title_activity_main">Ôn Luyện Chính Trị</string>
+    <string name="app_name">Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ</string>
+    <string name="title_activity_main">Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ</string>
     <string name="package_name">vn.qdnd.onluyenchinhtri</string>
     <string name="custom_url_scheme">vn.qdnd.onluyenchinhtri</string>
 </resources>

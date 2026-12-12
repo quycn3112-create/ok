@@ -2,19 +2,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Film,
-  FolderPlus,
   Minus,
   Music,
   Pause,
   Play,
   Plus,
-  SlidersHorizontal,
-  Trash2,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { loadVideoBlobFromIDB, saveVideoBlobToIDB } from '../database/indexedDbStorage';
+import { loadVideoBlobFromIDB } from '../database/indexedDbStorage';
 import type { SongItem } from '../types/domain';
 
 const SONG1_KARAOKE_URL =
@@ -165,14 +162,7 @@ const SONG_TILE_PALETTES = [
 ];
 
 export const SongsScreen: React.FC = () => {
-  const {
-    repo,
-    songs,
-    activeSongId,
-    setActiveSongId,
-    setScreen,
-    refreshData,
-  } = useApp();
+  const { songs, activeSongId, setActiveSongId } = useApp();
 
   const [blobSrc, setBlobSrc] = useState<string>('');
   const [blobIsVideo, setBlobIsVideo] = useState<boolean>(false);
@@ -182,18 +172,9 @@ export const SongsScreen: React.FC = () => {
   const [videoError, setVideoError] = useState<string>('');
   const [videoReloadTick, setVideoReloadTick] = useState<number>(0);
   const [fontSizePx, setFontSizePx] = useState<number>(20);
-  const [showAddForm, setShowAddForm] = useState<boolean>(false);
-  const [newTitle, setNewTitle] = useState<string>('');
-  const [newAuthor, setNewAuthor] = useState<string>('');
-  const [newCategory, setNewCategory] = useState<string>('Bài hát đơn vị');
-  const [newLyrics, setNewLyrics] = useState<string>('');
-  const [selectedAudioFile, setSelectedAudioFile] = useState<File | null>(null);
-  const [saving, setSaving] = useState<boolean>(false);
-  const [statusMessage, setStatusMessage] = useState<string>('');
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
 
   const activeSongIndex =
@@ -315,215 +296,26 @@ export const SongsScreen: React.FC = () => {
     setIsMuted(nextMuted);
   };
 
-  const handleSaveSong = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!repo) return;
-
-    const fallbackTitle = selectedAudioFile
-      ? selectedAudioFile.name.replace(/\.[^/.]+$/, '')
-      : '';
-    const title = newTitle.trim() || fallbackTitle;
-    if (!title) {
-      setStatusMessage('Vui lòng nhập tên bài hát hoặc chọn tệp nhạc/video từ máy tính.');
-      return;
-    }
-
-    setSaving(true);
-    setStatusMessage('');
-    try {
-      let blobKey: string | null = null;
-      let durationLabel = 'Lời hát';
-      if (selectedAudioFile) {
-        blobKey = `aud_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-        await saveVideoBlobToIDB(blobKey, selectedAudioFile);
-        const sizeMb = (selectedAudioFile.size / (1024 * 1024)).toFixed(1);
-        durationLabel = `${sizeMb} MB`;
-      }
-
-      const insertedId = await repo.addSong({
-        title,
-        author: newAuthor.trim() || 'Sưu tầm đơn vị',
-        categoryName: newCategory.trim() || 'Bài hát đơn vị',
-        lyrics:
-          newLyrics.trim() ||
-          '(Chưa nhập lời bài hát — đồng chí có thể cập nhật lời trong mục 6. Chỉnh sửa)',
-        durationLabel,
-        blobKey,
-      });
-
-      refreshData();
-      setActiveSongId(insertedId);
-      setNewTitle('');
-      setNewAuthor('');
-      setNewLyrics('');
-      setSelectedAudioFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      setShowAddForm(false);
-      setStatusMessage(`Đã lưu bài hát "${title}" để phát và hát ngoại tuyến.`);
-    } catch (err) {
-      setStatusMessage(
-        err instanceof Error ? `Không thể lưu bài hát: ${err.message}` : 'Không thể lưu bài hát.'
-      );
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDeleteSong = async (song: SongItem) => {
-    if (!repo) return;
-    await repo.deleteSong(song.id);
-    if (activeSongId === song.id) {
-      setActiveSongId(0);
-    }
-    refreshData();
-    setStatusMessage(`Đã xóa bài hát "${song.title}" khỏi danh sách.`);
-  };
-
   // ==================== VIEW 1: SONG TILES GRID ====================
   if (!activeSong) {
     return (
       <div className="space-y-6">
         <section className="rounded-xl border border-[#DDE2DC] bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h1 className="text-lg font-bold text-[#142018] sm:text-xl">
-                3. Hát cùng chiến sĩ
-              </h1>
-              <p className="text-xs text-[#4B5B51]">
-                Chọn một ô bài hát bên dưới để phát Video Karaoke hoặc nhạc quân hành có tiếng offline
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowAddForm((prev) => !prev)}
-                className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#115E59]"
-              >
-                <FolderPlus className="h-3.5 w-3.5" />
-                Thêm bài hát / nhạc đệm
-              </button>
-              <button
-                type="button"
-                onClick={() => setScreen('editor_hub')}
-                className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#312E81] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1E1B4B]"
-              >
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                Quản lý (Mục 6)
-              </button>
-            </div>
+          <div>
+            <h1 className="text-lg font-bold text-[#142018] sm:text-xl">
+              4. 15 bài hát quy định
+            </h1>
+            <p className="text-xs text-[#4B5B51]">
+              Chọn một ô bài hát bên dưới để phát Video Karaoke 15 bài hát quy định trong Quân đội offline
+            </p>
           </div>
         </section>
-
-        {statusMessage && (
-          <div className="rounded-xl border border-[#99F6E4] bg-[#F0FDFA] px-4 py-3 text-sm font-medium text-[#115E59]">
-            {statusMessage}
-          </div>
-        )}
-
-        {showAddForm && (
-          <form
-            onSubmit={handleSaveSong}
-            className="space-y-4 rounded-xl border border-[#CBD5E1] bg-white p-5"
-          >
-            <h2 className="text-base font-bold text-[#142018]">
-              Thêm bài hát truyền thống / Video Karaoke mới (Lưu offline)
-            </h2>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                  Tên bài hát
-                </label>
-                <input
-                  type="text"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="Ví dụ: Hành khúc Lữ đoàn 214..."
-                  className="w-full rounded-lg border border-[#CED6CE] px-3.5 py-2 text-sm text-[#142018] focus:border-[#0F766E] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                  Nhạc sĩ / Tác giả
-                </label>
-                <input
-                  type="text"
-                  value={newAuthor}
-                  onChange={(e) => setNewAuthor(e.target.value)}
-                  placeholder="Tên nhạc sĩ..."
-                  className="w-full rounded-lg border border-[#CED6CE] px-3.5 py-2 text-sm text-[#142018] focus:border-[#0F766E] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                  Nhóm bài hát
-                </label>
-                <input
-                  type="text"
-                  value={newCategory}
-                  onChange={(e) => setNewCategory(e.target.value)}
-                  placeholder="15 bài hát quy định / Đơn vị..."
-                  className="w-full rounded-lg border border-[#CED6CE] px-3.5 py-2 text-sm text-[#142018] focus:border-[#0F766E] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                Tệp nhạc đệm hoặc Video Karaoke (.mp3, .wav, .mp4, .webm — tùy chọn)
-              </label>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="audio/*,video/mp4,video/webm,.mp3,.wav,.ogg,.m4a,.mp4,.webm"
-                onChange={(e) => setSelectedAudioFile(e.target.files?.[0] ?? null)}
-                className="text-sm text-[#334139] file:mr-3 file:rounded-lg file:border-0 file:bg-[#0F766E] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#115E59]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                Lời bài hát
-              </label>
-              <textarea
-                rows={5}
-                value={newLyrics}
-                onChange={(e) => setNewLyrics(e.target.value)}
-                placeholder="Nhập lời bài hát để chiến sĩ cùng theo dõi và hát theo..."
-                className="w-full rounded-lg border border-[#CED6CE] px-3.5 py-2 text-sm leading-relaxed text-[#142018] focus:border-[#0F766E] focus:outline-none"
-              />
-            </div>
-
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowAddForm(false)}
-                className="rounded-lg border border-[#DDE2DC] bg-white px-4 py-2 text-xs font-semibold text-[#334139] hover:bg-[#F5F6F3]"
-              >
-                Đóng
-              </button>
-              <button
-                type="submit"
-                disabled={saving}
-                className="rounded-lg bg-[#0F766E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#115E59] disabled:opacity-50"
-              >
-                {saving ? 'Đang lưu...' : 'Lưu bài hát'}
-              </button>
-            </div>
-          </form>
-        )}
 
         {songs.length === 0 ? (
           <section className="rounded-xl border border-[#DDE2DC] bg-white p-12 text-center">
             <Music className="mx-auto h-10 w-10 text-[#9CA3AF]" />
             <p className="mt-3 text-base font-bold text-[#142018]">
               Chưa có bài hát nào trong danh sách
-            </p>
-            <p className="mt-1 text-sm text-[#4B5B51]">
-              Nhấn &quot;Thêm bài hát / nhạc đệm&quot; ở trên để bổ sung bài hát cho đơn vị.
             </p>
           </section>
         ) : (
@@ -580,19 +372,6 @@ export const SongsScreen: React.FC = () => {
                             </>
                           )}
                         </span>
-                      )}
-                      {song.sourceType === 'local' && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDeleteSong(song);
-                          }}
-                          className="rounded-lg bg-black/30 p-1.5 text-red-200 transition hover:bg-red-700 hover:text-white"
-                          title="Xóa bài hát"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
                       )}
                     </div>
                   </div>
@@ -705,16 +484,6 @@ export const SongsScreen: React.FC = () => {
                 </div>
               )}
 
-              {activeSong.sourceType === 'local' && (
-                <button
-                  type="button"
-                  onClick={() => handleDeleteSong(activeSong)}
-                  className="flex items-center gap-1 rounded-lg bg-red-800/80 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  Xóa bài
-                </button>
-              )}
             </div>
           </div>
 
@@ -813,7 +582,7 @@ export const SongsScreen: React.FC = () => {
               )
             ) : (
               <p className="text-xs text-[#CCFBF1]">
-                Bài hát này chưa gắn tệp nhạc hoặc Video Karaoke. Đồng chí có thể nạp tệp trong mục thêm bài hát.
+                Bài hát này hiện đang hiển thị lời ca.
               </p>
             )}
           </div>

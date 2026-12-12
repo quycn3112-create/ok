@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+electron/node_modules/
+electron/web-dist/
+electron/release/
+*.apk
+*.exe

@@ -100,7 +100,7 @@ export const HistoryScreen: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#DDE2DC] bg-white px-5 py-4">
           <div>
             <h2 className="text-base font-bold text-[#142018] sm:text-lg">
-              5. Kết quả kiểm tra đã lưu ({examResults.length})
+              6. Kết quả kiểm tra đã lưu ({examResults.length})
             </h2>
             <p className="text-xs text-[#4B5B51]">
               Chọn một ô kết quả bên dưới để xem chi tiết đáp án đúng và các câu sai
@@ -123,7 +123,7 @@ export const HistoryScreen: React.FC = () => {
               Chưa có kết quả bài kiểm tra nào được lưu
             </p>
             <p className="mt-1 text-sm text-[#4B5B51]">
-              Hãy vào mục 2. Kiểm tra theo các bài để làm bài kiểm tra và lưu kết quả tại đây.
+              Hãy vào mục 3. Kiểm tra giáo dục chính trị để làm bài kiểm tra và lưu kết quả tại đây.
             </p>
           </div>
         ) : (

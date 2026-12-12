@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Phần Mềm Bổ Trợ Học Tập Chính Trị",
-  "short_name": "Chính Trị",
-  "description": "Ứng dụng ôn luyện, kiểm tra kiến thức giáo dục chính trị hoạt động hoàn toàn offline cho đơn vị quân đội.",
+  "name": "Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ",
+  "short_name": "Sổ Tay Điện Tử",
+  "description": "Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ hoạt động hoàn toàn offline.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -35,7 +35,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [2/4] Build giao dien Web + 15 bai hat karaoke offline...
+echo [2/4] Build giao dien Web + 15 bai hat karaoke + 5 vu dieu offline...
 call npm run build
 if errorlevel 1 (
     echo [LOI] npm run build that bai.
@@ -63,11 +63,11 @@ if not "%BUILD_ERR%"=="0" (
     exit /b 1
 )
 
-copy /Y "android\app\build\outputs\apk\debug\app-debug.apk" "OnLuyenChinhTri.apk" >nul
+copy /Y "android\app\build\outputs\apk\debug\app-debug.apk" "SoTayDienTu.apk" >nul
 echo.
 echo ============================================================
 echo   HOAN TAT! File APK da duoc tao tai:
-echo   %CD%\OnLuyenChinhTri.apk
+echo   %CD%\SoTayDienTu.apk
 echo   Chep file nay sang dien thoai Android de cai dat offline!
 echo ============================================================
 pause

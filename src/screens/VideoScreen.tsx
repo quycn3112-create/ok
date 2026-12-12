@@ -1,18 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowLeft,
-  Film,
-  FolderPlus,
-  Play,
-  SlidersHorizontal,
-  Trash2,
-} from 'lucide-react';
+import { ArrowLeft, Film, Play } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { loadVideoBlobFromIDB, saveVideoBlobToIDB } from '../database/indexedDbStorage';
+import { loadVideoBlobFromIDB } from '../database/indexedDbStorage';
 import type { VideoItem } from '../types/domain';
 
-const VIDEO_TILE_PALETTES = [
+const DANCE_TILE_PALETTES = [
   {
     bg: 'from-[#1E3A8A] via-[#1D4ED8] to-[#172554]',
     border: 'border-[#F2C94C]',
@@ -34,14 +27,14 @@ const VIDEO_TILE_PALETTES = [
     badge: 'bg-[#CCFBF1] text-[#115E59]',
   },
   {
-    bg: 'from-[#312E81] via-[#3730A3] to-[#1E1B4B]',
-    border: 'border-[#F2C94C]',
-    badge: 'bg-[#EEF2FF] text-[#312E81]',
-  },
-  {
     bg: 'from-[#92400E] via-[#B45309] to-[#78350F]',
     border: 'border-[#FDE68A]',
     badge: 'bg-[#FFFBEB] text-[#92400E]',
+  },
+  {
+    bg: 'from-[#312E81] via-[#3730A3] to-[#1E1B4B]',
+    border: 'border-[#F2C94C]',
+    badge: 'bg-[#EEF2FF] text-[#312E81]',
   },
 ];
 
@@ -50,15 +43,7 @@ interface VideoScreenProps {
 }
 
 export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) => {
-  const {
-    repo,
-    videos,
-    categories,
-    activeVideoId,
-    setActiveVideoId,
-    setScreen,
-    refreshData,
-  } = useApp();
+  const { videos, activeVideoId, setActiveVideoId } = useApp();
 
   const [embeddedSelectedId, setEmbeddedSelectedId] = useState<number>(0);
   const currentSelectedId = embedded ? embeddedSelectedId : activeVideoId;
@@ -66,22 +51,9 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
 
   const [activeSrc, setActiveSrc] = useState<string>('');
   const [playbackRate, setPlaybackRate] = useState<number>(1);
-  const [statusMessage, setStatusMessage] = useState<string>('');
-  const [showAddForm, setShowAddForm] = useState<boolean>(false);
-  const [newTitle, setNewTitle] = useState<string>('');
-  const [newCategory, setNewCategory] = useState<string>('');
-  const [newDesc, setNewDesc] = useState<string>('');
-  const [uploading, setUploading] = useState<boolean>(false);
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (!newCategory && categories.length > 0) {
-      setNewCategory(categories[0].name);
-    }
-  }, [categories, newCategory]);
 
   const activeVideo: VideoItem | undefined =
     currentSelectedId > 0 ? videos.find((v) => v.id === currentSelectedId) : undefined;
@@ -102,7 +74,7 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
       return () => cleanupObjectUrl();
     }
 
-    if (activeVideo.sourceType === 'builtin') {
+    if (activeVideo.sourceType === 'builtin' && activeVideo.sourceUrl) {
       cleanupObjectUrl();
       setActiveSrc(activeVideo.sourceUrl);
       return () => cleanupObjectUrl();
@@ -120,6 +92,9 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
           setActiveSrc('');
         }
       });
+    } else {
+      cleanupObjectUrl();
+      setActiveSrc('');
     }
 
     return () => {
@@ -134,185 +109,40 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
     }
   }, [playbackRate, activeSrc]);
 
-  const handleImportLocalVideo = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !repo) return;
-
-    setUploading(true);
-    setStatusMessage('');
-    try {
-      const blobKey = `vid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      await saveVideoBlobToIDB(blobKey, file);
-
-      const defaultTitle = file.name.replace(/\.[^/.]+$/, '');
-      const title = newTitle.trim() || defaultTitle;
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
-
-      const insertedId = await repo.addLocalVideo({
-        title,
-        categoryName: newCategory || 'Video đơn vị bổ sung',
-        description:
-          newDesc.trim() || `Tệp video lưu ngoại tuyến trên thiết bị (${sizeMb} MB).`,
-        durationLabel: `${sizeMb} MB`,
-        blobKey,
-      });
-
-      refreshData();
-      setCurrentSelectedId(insertedId);
-      setNewTitle('');
-      setNewDesc('');
-      setShowAddForm(false);
-      setStatusMessage(`Đã thêm video "${title}" vào kho lưu trữ offline.`);
-    } catch (err) {
-      setStatusMessage(
-        err instanceof Error ? `Không thể lưu video: ${err.message}` : 'Không thể lưu video.'
-      );
-    } finally {
-      setUploading(false);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
-    }
-  };
-
-  const handleDeleteVideo = async (vid: VideoItem) => {
-    if (!repo) return;
-    await repo.deleteVideo(vid.id);
-    if (currentSelectedId === vid.id) {
-      setCurrentSelectedId(0);
-    }
-    refreshData();
-    setStatusMessage(`Đã xóa video "${vid.title}" khỏi danh sách.`);
-  };
-
-  // ==================== VIEW 1: VIDEO TILES GRID ====================
+  // ==================== VIEW 1: 5 DANCES GRID ====================
   if (!activeVideo) {
     return (
-      <div className="space-y-6">
-        <section className="rounded-xl border border-[#DDE2DC] bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h1 className="text-lg font-bold text-[#142018] sm:text-xl">
-                4. Xem video bổ trợ
-              </h1>
-              <p className="text-xs text-[#4B5B51]">
-                Chọn một ô video bên dưới để phát toàn màn hình offline hoặc nạp thêm tệp video (.mp4, .webm, .mov) từ máy tính
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowAddForm((prev) => !prev)}
-                className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1E3A8A]"
-              >
-                <FolderPlus className="h-3.5 w-3.5" />
-                Thêm video từ máy tính
-              </button>
-              {!embedded && (
-                <button
-                  type="button"
-                  onClick={() => setScreen('editor_hub')}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#312E81] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1E1B4B]"
-                >
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
-                  Quản lý (Mục 6)
-                </button>
-              )}
-            </div>
+      <div className="space-y-4 sm:space-y-6">
+        <section className="rounded-xl border border-[#DDE2DC] bg-white p-4 sm:p-5">
+          <div>
+            <h1 className="text-base font-bold text-[#142018] sm:text-xl">
+              5. 5 điệu vũ trong sinh hoạt tập thể
+            </h1>
+            <p className="mt-0.5 text-xs text-[#4B5B51]">
+              Chọn một điệu vũ bên dưới để xem hướng dẫn động tác và phát video mẫu offline
+            </p>
           </div>
         </section>
 
-        {statusMessage && (
-          <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-sm font-medium text-[#166534]">
-            {statusMessage}
-          </div>
-        )}
-
-        {showAddForm && (
-          <section className="rounded-xl border border-[#CBD5E1] bg-white p-5">
-            <h2 className="text-base font-bold text-[#142018]">
-              Nạp video bài giảng mới từ thiết bị (Lưu offline vào máy)
-            </h2>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                  Tiêu đề video (tùy chọn — để trống sẽ lấy tên tệp)
-                </label>
-                <input
-                  type="text"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="Ví dụ: Phóng sự truyền thống đơn vị..."
-                  className="w-full rounded-lg border border-[#CED6CE] px-3.5 py-2 text-sm text-[#142018] focus:border-[#1E40AF] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                  Chủ đề liên quan
-                </label>
-                <input
-                  type="text"
-                  value={newCategory}
-                  onChange={(e) => setNewCategory(e.target.value)}
-                  placeholder="Nhận thức chính trị / Điều lệnh..."
-                  className="w-full rounded-lg border border-[#CED6CE] px-3.5 py-2 text-sm text-[#142018] focus:border-[#1E40AF] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="mt-3">
-              <label className="mb-1 block text-xs font-semibold text-[#4B5B51]">
-                Mô tả ngắn (tùy chọn)
-              </label>
-              <input
-                type="text"
-                value={newDesc}
-                onChange={(e) => setNewDesc(e.target.value)}
-                placeholder="Nội dung tóm tắt hoặc ghi chú phục vụ học tập..."
-                className="w-full rounded-lg border border-[#CED6CE] px-3.5 py-2 text-sm text-[#142018] focus:border-[#1E40AF] focus:outline-none"
-              />
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="video/mp4,video/webm,video/quicktime,video/*"
-                onChange={handleImportLocalVideo}
-                className="text-sm text-[#334139] file:mr-3 file:rounded-lg file:border-0 file:bg-[#1E40AF] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1E3A8A]"
-              />
-              {uploading && (
-                <span className="text-xs font-semibold text-[#1E40AF]">
-                  Đang lưu video vào bộ nhớ offline...
-                </span>
-              )}
-            </div>
-          </section>
-        )}
-
         {videos.length === 0 ? (
-          <section className="rounded-xl border border-[#DDE2DC] bg-white p-12 text-center">
+          <section className="rounded-xl border border-[#DDE2DC] bg-white p-10 text-center">
             <Film className="mx-auto h-10 w-10 text-[#9CA3AF]" />
             <p className="mt-3 text-base font-bold text-[#142018]">
-              Chưa có video nào trong thư viện offline
-            </p>
-            <p className="mt-1 text-sm text-[#4B5B51]">
-              Nhấn &quot;Thêm video từ máy tính&quot; để chọn tệp video bài giảng lưu vào máy.
+              Chưa có điệu vũ nào trong danh sách
             </p>
           </section>
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {videos.map((vid, idx) => {
-              const palette = VIDEO_TILE_PALETTES[idx % VIDEO_TILE_PALETTES.length];
+              const palette = DANCE_TILE_PALETTES[idx % DANCE_TILE_PALETTES.length];
+              const hasMedia = Boolean(vid.sourceUrl || vid.blobKey);
               return (
                 <motion.div
                   key={vid.id}
-                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.3, delay: 0.04 * idx }}
-                  whileHover={{ y: -6, scale: 1.02 }}
+                  transition={{ duration: 0.25, delay: 0.035 * idx }}
+                  whileHover={{ y: -5, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setCurrentSelectedId(vid.id)}
                   role="button"
@@ -323,7 +153,7 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
                       setCurrentSelectedId(vid.id);
                     }
                   }}
-                  className={`group relative flex min-h-[164px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-4 text-left text-white shadow-lg transition-shadow hover:shadow-2xl sm:min-h-[200px] sm:p-5 ${palette.bg} ${palette.border}`}
+                  className={`gpu-layer app-tile group relative flex min-h-[164px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-4 text-left text-white shadow-lg transition-shadow hover:shadow-2xl sm:min-h-[200px] sm:p-5 ${palette.bg} ${palette.border}`}
                 >
                   <span
                     aria-hidden="true"
@@ -335,35 +165,20 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
                       className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold shadow-sm ${palette.badge}`}
                     >
                       <Film className="h-3.5 w-3.5" />
-                      Video {idx + 1}
+                      Điệu vũ {idx + 1}
                     </span>
 
-                    <div className="flex items-center gap-1.5">
-                      <span className="rounded-lg bg-black/25 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FFE999]">
-                        {vid.durationLabel}
-                      </span>
-                      {vid.sourceType === 'local' && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDeleteVideo(vid);
-                          }}
-                          className="rounded-lg bg-black/30 p-1.5 text-red-200 transition hover:bg-red-700 hover:text-white"
-                          title="Xóa video khỏi máy"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      )}
-                    </div>
+                    <span className="rounded-lg bg-black/25 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FFE999]">
+                      {vid.durationLabel}
+                    </span>
                   </div>
 
                   <div className="relative z-10 my-3">
                     <h2 className="line-clamp-2 text-base font-bold leading-snug text-[#FFFDF2] sm:text-lg">
                       {vid.title}
                     </h2>
-                    <p className="mt-1 line-clamp-2 text-xs text-white/80">
-                      {vid.description || 'Video phục vụ công tác học tập chính trị tại đơn vị.'}
+                    <p className="mt-1 line-clamp-2 text-xs text-white/85">
+                      {vid.description || 'Điệu vũ sinh hoạt tập thể quy định trong Quân đội.'}
                     </p>
                   </div>
 
@@ -371,7 +186,7 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
                     <span className="truncate pr-2">{vid.categoryName}</span>
                     <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#FFE999]">
                       <Play className="h-3.5 w-3.5" />
-                      Xem video
+                      {hasMedia ? 'Phát video' : 'Xem hướng dẫn'}
                     </span>
                   </div>
                 </motion.div>
@@ -383,25 +198,25 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
     );
   }
 
-  // ==================== VIEW 2: FULL-WIDTH VIDEO THEATER ====================
+  // ==================== VIEW 2: DANCE VIDEO PLAYER & INSTRUCTIONS ====================
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <section className="rounded-2xl border border-[#DDE2DC] bg-white p-3 sm:p-6">
         {embedded && (
           <div className="mb-4">
             <button
               type="button"
               onClick={() => setCurrentSelectedId(0)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE2DC] bg-[#F5F6F3] px-3 py-1.5 text-xs font-semibold text-[#1B3B2B] hover:bg-[#E7EDE9]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#DDE2DC] bg-[#F5F6F3] px-3 py-1.5 text-xs font-semibold text-[#1B3B2B] hover:bg-[#E7EDE9]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Danh sách video
+              Danh sách 5 điệu vũ
             </button>
           </div>
         )}
 
-        <div className="overflow-hidden rounded-xl border border-[#142018] bg-black">
-          {activeSrc ? (
+        {activeSrc && (
+          <div className="overflow-hidden rounded-xl border border-[#142018] bg-black">
             <video
               ref={videoRef}
               key={activeSrc}
@@ -411,32 +226,28 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
               preload="metadata"
               className="aspect-video w-full bg-black"
             />
-          ) : (
-            <div className="flex aspect-video items-center justify-center text-sm text-white/75">
-              Đang tải dữ liệu video offline...
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E7EDE9] pb-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E7EDE9] pb-4">
           <div>
             <span className="text-xs font-semibold text-[#1E40AF]">
               {activeVideo.categoryName}
             </span>
-            <h1 className="mt-0.5 text-xl font-bold text-[#142018]">
+            <h1 className="mt-0.5 text-lg font-bold text-[#142018] sm:text-xl">
               {activeVideo.title}
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {activeSrc && (
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-medium text-[#4B5B51]">Tốc độ:</span>
-              {[1, 1.25, 1.5].map((rate) => (
+              {[0.75, 1, 1.25, 1.5].map((rate) => (
                 <button
                   key={rate}
                   type="button"
                   onClick={() => setPlaybackRate(rate)}
-                  className={`min-h-[38px] rounded-md border px-3 py-1 font-mono text-xs font-semibold ${
+                  className={`min-h-[38px] rounded-md border px-2.5 py-1 font-mono text-xs font-semibold ${
                     playbackRate === rate
                       ? 'border-[#1E40AF] bg-[#1E40AF] text-white'
                       : 'border-[#DDE2DC] bg-[#F5F6F3] text-[#334139] hover:bg-[#E7EDE9]'
@@ -446,23 +257,17 @@ export const VideoScreen: React.FC<VideoScreenProps> = ({ embedded = false }) =>
                 </button>
               ))}
             </div>
-
-            {activeVideo.sourceType === 'local' && (
-              <button
-                type="button"
-                onClick={() => handleDeleteVideo(activeVideo)}
-                className="flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-[#B91C1C] hover:bg-red-100"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                Xóa khỏi máy
-              </button>
-            )}
-          </div>
+          )}
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#4B5B51]">
-          {activeVideo.description || 'Video phục vụ công tác học tập chính trị tại đơn vị.'}
-        </p>
+        <div className="mt-4 rounded-xl border border-[#E7EDE9] bg-[#FAFBFA] p-4 sm:p-5">
+          <h2 className="text-xs font-bold tracking-wider text-[#1E3A8A] uppercase">
+            Hướng dẫn đội hình &amp; động tác
+          </h2>
+          <p className="mt-2 whitespace-pre-line text-sm leading-7 text-[#25332A]">
+            {activeVideo.description || 'Điệu vũ phục vụ sinh hoạt tập thể tại đơn vị.'}
+          </p>
+        </div>
       </section>
     </div>
   );

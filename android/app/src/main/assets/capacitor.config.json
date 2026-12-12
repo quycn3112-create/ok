@@ -1,6 +1,6 @@
 {
 	"appId": "vn.qdnd.onluyenchinhtri",
-	"appName": "Ôn Luyện Chính Trị",
+	"appName": "Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ",
 	"webDir": "dist",
 	"server": {
 		"androidScheme": "https"

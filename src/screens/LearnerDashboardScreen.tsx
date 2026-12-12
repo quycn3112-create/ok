@@ -1,68 +1,79 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
+import { ArrowLeft, Volume2, VolumeX } from 'lucide-react';
 import {
-  ArrowLeft,
-  BookOpen,
-  ClipboardCheck,
-  Film,
-  Music,
-  Save,
-  SlidersHorizontal,
-} from 'lucide-react';
+  CollectiveDanceIcon,
+  ExamCheckIcon,
+  MilitarySongsIcon,
+  ResultsArchiveIcon,
+  StudyHandbookIcon,
+  TraditionCrestIcon,
+} from '../components/FunctionIcons';
 import { PWAInstallButton } from '../components/PWAInstallButton';
 import { useApp } from '../context/AppContext';
+import {
+  isUiSoundEnabled,
+  playBackSound,
+  playFunctionTileSound,
+  playTapSound,
+  setUiSoundEnabled,
+} from '../utils/soundEffects';
 
 export const LearnerDashboardScreen: React.FC = () => {
   const { setScreen, setHasEnteredApp } = useApp();
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => isUiSoundEnabled());
+
+  const handleToggleSound = () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    setUiSoundEnabled(next);
+    if (next) {
+      playTapSound();
+    }
+  };
 
   const functionTiles = [
     {
-      title: '1. ÔN TẬP',
-      gradient: 'from-[#14532D] via-[#166534] to-[#0F2D1E]',
+      title: '1. TRUYỀN THỐNG LỮ ĐOÀN, QUÂN KHU',
+      gradient: 'from-[#7F1D1D] via-[#991B1B] to-[#581010]',
       borderColor: 'border-[#F2C94C]',
-      badgeClass: 'bg-[#FEF3C7] text-[#14532D]',
-      icon: BookOpen,
+      icon: TraditionCrestIcon,
+      onClick: () => setScreen('learner_tradition'),
+    },
+    {
+      title: '2. ÔN TẬP GIÁO DỤC CHÍNH TRỊ',
+      gradient: 'from-[#14532D] via-[#166534] to-[#0D2B1B]',
+      borderColor: 'border-[#F2C94C]',
+      icon: StudyHandbookIcon,
       onClick: () => setScreen('learner_study'),
     },
     {
-      title: '2. KIỂM TRA THEO CÁC BÀI',
-      gradient: 'from-[#991B1B] via-[#B91C1C] to-[#7F1D1D]',
-      borderColor: 'border-[#F2C94C]',
-      badgeClass: 'bg-[#FEF2F2] text-[#991B1B]',
-      icon: ClipboardCheck,
+      title: '3. KIỂM TRA GIÁO DỤC CHÍNH TRỊ',
+      gradient: 'from-[#991B1B] via-[#B91C1C] to-[#741616]',
+      borderColor: 'border-[#FDE68A]',
+      icon: ExamCheckIcon,
       onClick: () => setScreen('learner_exam'),
     },
     {
-      title: '3. HÁT CÙNG CHIẾN SĨ',
+      title: '4. 15 BÀI HÁT QUY ĐỊNH',
       gradient: 'from-[#0F766E] via-[#0D9488] to-[#115E59]',
       borderColor: 'border-[#FDE68A]',
-      badgeClass: 'bg-[#CCFBF1] text-[#115E59]',
-      icon: Music,
+      icon: MilitarySongsIcon,
       onClick: () => setScreen('learner_songs'),
     },
     {
-      title: '4. XEM VIDEO BỔ TRỢ',
+      title: '5. 5 ĐIỆU VŨ TRONG SINH HOẠT TẬP THỂ',
       gradient: 'from-[#1E3A8A] via-[#1D4ED8] to-[#172554]',
       borderColor: 'border-[#F2C94C]',
-      badgeClass: 'bg-[#EFF6FF] text-[#1E3A8A]',
-      icon: Film,
+      icon: CollectiveDanceIcon,
       onClick: () => setScreen('learner_video'),
     },
     {
-      title: '5. LƯU TRỮ KẾT QUẢ',
+      title: '6. LƯU TRỮ KẾT QUẢ',
       gradient: 'from-[#92400E] via-[#B45309] to-[#78350F]',
       borderColor: 'border-[#FDE68A]',
-      badgeClass: 'bg-[#FFFBEB] text-[#92400E]',
-      icon: Save,
+      icon: ResultsArchiveIcon,
       onClick: () => setScreen('learner_history'),
-    },
-    {
-      title: '6. CHỈNH SỬA',
-      gradient: 'from-[#312E81] via-[#3730A3] to-[#1E1B4B]',
-      borderColor: 'border-[#F2C94C]',
-      badgeClass: 'bg-[#EEF2FF] text-[#312E81]',
-      icon: SlidersHorizontal,
-      onClick: () => setScreen('editor_hub'),
     },
   ];
 
@@ -71,7 +82,7 @@ export const LearnerDashboardScreen: React.FC = () => {
       {/* Scene 2 Bronze Drum & Lotus Backdrop */}
       <img
         src="/assets/aistudio/B_O_C_O_THAM_LU_N__1__d636f6c8.png"
-        alt="Nền trống đồng và hoa sen Phần mềm bổ trợ học tập chính trị"
+        alt="Nền trống đồng và hoa sen Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom select-none"
       />
       <div
@@ -92,11 +103,14 @@ export const LearnerDashboardScreen: React.FC = () => {
         <motion.button
           type="button"
           whileTap={{ scale: 0.95 }}
-          onClick={() => setHasEnteredApp(false)}
+          onClick={() => {
+            playBackSound();
+            setHasEnteredApp(false);
+          }}
           className="flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-lg border border-[#FDE68A]/60 bg-black/20 px-3 py-1.5 text-xs font-bold text-[#FFE999] transition hover:bg-black/35 sm:px-3.5"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Trang chủ</span>
+          <span className="hidden sm:inline">Trang chủ</span>
         </motion.button>
 
         <div className="flex min-w-0 flex-1 items-center justify-center gap-3">
@@ -105,8 +119,8 @@ export const LearnerDashboardScreen: React.FC = () => {
             alt="Logo Quân đội nhân dân Việt Nam"
             className="hidden h-9 w-auto object-contain drop-shadow sm:block"
           />
-          <h1 className="truncate text-center text-xs font-bold tracking-wide text-[#FFFDF2] drop-shadow sm:text-lg">
-            HỌC TẬP CHÍNH TRỊ
+          <h1 className="truncate text-center text-xs font-bold tracking-wide text-[#FFFDF2] drop-shadow sm:text-base lg:text-lg">
+            SỔ TAY ĐIỆN TỬ CHO HẠ SĨ QUAN, BINH SĨ
           </h1>
           <img
             src="/assets/aistudio/image_32338283.png"
@@ -115,8 +129,18 @@ export const LearnerDashboardScreen: React.FC = () => {
           />
         </div>
 
-        <div className="flex shrink-0 items-center justify-end sm:min-w-[90px]">
+        <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
           <PWAInstallButton />
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={handleToggleSound}
+            title={soundEnabled ? 'Tắt âm thanh bấm nút' : 'Bật âm thanh bấm nút'}
+            aria-label={soundEnabled ? 'Tắt âm thanh bấm nút' : 'Bật âm thanh bấm nút'}
+            className="flex min-h-[42px] min-w-[42px] shrink-0 items-center justify-center rounded-lg border border-[#FDE68A]/60 bg-black/20 px-2.5 text-[#FFE999] transition hover:bg-black/35"
+          >
+            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 opacity-70" />}
+          </motion.button>
         </div>
       </motion.header>
 
@@ -148,23 +172,30 @@ export const LearnerDashboardScreen: React.FC = () => {
                   damping: 26,
                   delay: 0.035 * idx,
                 }}
-                whileHover={{ y: -5, scale: 1.03 }}
+                whileHover={{ y: -6, scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={tile.onClick}
-                className={`gpu-layer app-tile group relative flex min-h-[144px] w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-3.5 text-center text-white shadow-lg transition-shadow hover:shadow-2xl sm:h-48 sm:w-60 sm:gap-3.5 sm:rounded-3xl sm:p-5 ${tile.gradient} ${tile.borderColor}`}
+                onClick={() => {
+                  playFunctionTileSound(idx);
+                  tile.onClick();
+                }}
+                className={`gpu-layer app-tile group relative flex min-h-[154px] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 bg-gradient-to-br p-3 text-center text-white shadow-lg transition-shadow hover:shadow-2xl sm:h-52 sm:w-64 sm:gap-3.5 sm:rounded-3xl sm:p-5 ${tile.gradient} ${tile.borderColor}`}
               >
+                {/* Decorative radial gleam */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-150 sm:h-28 sm:w-28"
+                  className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#FEF08A]/12 transition-transform duration-500 group-hover:scale-150"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-12 -left-10 h-24 w-24 rounded-full bg-black/15"
                 />
 
-                <span
-                  className={`relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-2xl shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 sm:h-14 sm:w-14 ${tile.badgeClass}`}
-                >
-                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                {/* Rich gold-rimmed emblem badge */}
+                <span className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FDE68A]/55 bg-white/12 shadow-[inset_0_1px_4px_rgba(255,255,255,0.28),0_6px_14px_rgba(0,0,0,0.24)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 sm:h-[72px] sm:w-[72px]">
+                  <Icon className="h-12 w-12 drop-shadow-[0_3px_6px_rgba(0,0,0,0.35)] sm:h-14 sm:w-14" />
                 </span>
 
-                <h3 className="relative z-10 text-xs font-bold leading-snug tracking-wide text-[#FFFDF2] drop-shadow sm:text-lg">
+                <h3 className="relative z-10 text-xs font-bold leading-snug tracking-wide text-[#FFFDF2] drop-shadow sm:text-base">
                   {tile.title}
                 </h3>
               </motion.button>

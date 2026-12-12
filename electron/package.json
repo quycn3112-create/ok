@@ -1,0 +1,59 @@
+{
+  "name": "so-tay-dien-tu-hsq-bs-desktop",
+  "version": "1.0.0",
+  "description": "Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ (Windows Desktop)",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "vn.qdnd.sotaydientu",
+    "productName": "SoTayDienTu-HSQ-BS",
+    "compression": "store",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "web-dist",
+        "to": "web-dist",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sổ tay điện tử HSQ-BS",
+      "artifactName": "SoTayDienTu-Setup.exe",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

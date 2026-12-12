@@ -9,14 +9,75 @@ export function shuffleArray<T>(items: T[]): T[] {
   return arr;
 }
 
+function pickBalancedByLesson(pool: Question[], count: number): Question[] {
+  if (count <= 0 || pool.length === 0) return [];
+  const byLesson = new Map<number, Question[]>();
+  for (const q of pool) {
+    const bucket = byLesson.get(q.lessonId);
+    if (bucket) {
+      bucket.push(q);
+    } else {
+      byLesson.set(q.lessonId, [q]);
+    }
+  }
+
+  const lessonQueues = shuffleArray(Array.from(byLesson.values())).map((bucket) =>
+    shuffleArray(bucket)
+  );
+  const picked: Question[] = [];
+  let round = 0;
+
+  while (picked.length < count) {
+    let addedInRound = false;
+    const roundOrder = round === 0 ? lessonQueues : shuffleArray(lessonQueues);
+    for (const queue of roundOrder) {
+      if (picked.length >= count) break;
+      const nextQuestion = queue.pop();
+      if (nextQuestion) {
+        picked.push(nextQuestion);
+        addedInRound = true;
+      }
+    }
+    if (!addedInRound) break;
+    round += 1;
+  }
+
+  return shuffleArray(picked);
+}
+
 export function buildExamQuestionItems(
   questions: Question[],
   count: number,
   shuffleQuestions: boolean,
-  shuffleAnswers: boolean
+  shuffleAnswers: boolean,
+  balancedByLesson = false,
+  excludeQuestionIds: number[] = []
 ): ExamQuestionItem[] {
-  const pool = shuffleQuestions ? shuffleArray(questions) : [...questions];
-  const selected = pool.slice(0, Math.min(count, pool.length));
+  const targetCount = Math.max(0, Math.min(count, questions.length));
+  let selected: Question[];
+
+  if (balancedByLesson && shuffleQuestions && targetCount > 0) {
+    if (excludeQuestionIds.length > 0) {
+      const excludedSet = new Set(excludeQuestionIds);
+      const freshPool = questions.filter((q) => !excludedSet.has(q.id));
+      const pickedFresh = pickBalancedByLesson(freshPool, targetCount);
+
+      if (pickedFresh.length < targetCount) {
+        const alreadyPickedIds = new Set(pickedFresh.map((q) => q.id));
+        const fallbackPool = questions.filter((q) => !alreadyPickedIds.has(q.id));
+        const extra = pickBalancedByLesson(fallbackPool, targetCount - pickedFresh.length);
+        selected = shuffleArray([...pickedFresh, ...extra]);
+      } else {
+        selected = pickedFresh;
+      }
+    } else {
+      selected = pickBalancedByLesson(questions, targetCount);
+    }
+  } else {
+    const pool = shuffleQuestions ? shuffleArray(questions) : [...questions];
+    selected = pool.slice(0, targetCount);
+  }
+
   const labels: OptionLabel[] = ['A', 'B', 'C', 'D'];
 
   return selected.map((question) => {
