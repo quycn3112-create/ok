@@ -226,7 +226,8 @@ const ARMY_HIGHLIGHTS = [
   {
     label: 'Ngày thành lập',
     value: '22/12/1944',
-    detail: 'Khu rừng Trần Hưng Đạo, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng',
+    detail:
+      'Khu rừng giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo (nay là xóm Nà Sang, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng)',
     cardClass: 'from-[#8B1111] via-[#A61717] to-[#6B0D0D] border-[#F2C94C]',
     labelClass: 'text-[#FFE082]',
   },
@@ -362,39 +363,10 @@ const ARMY_FIVE_STANDARDS = [
   'Chăm lo xây dựng đoàn kết nội bộ tốt; tôn trọng, giúp đỡ, gắn bó máu thịt với nhân dân; có tinh thần quốc tế trong sáng.',
 ];
 
-const ARMY_TEN_OATHS = [
-  'Hy sinh tất cả vì Tổ quốc Việt Nam; dưới sự lãnh đạo của Đảng Cộng sản Việt Nam, phấn đấu thực hiện một nước Việt Nam hòa bình, độc lập và xã hội chủ nghĩa.',
-  'Tuyệt đối phục tùng mệnh lệnh cấp trên; khi nhận bất cứ nhiệm vụ gì đều tận tâm, tận lực thi hành nhanh chóng và chính xác.',
-  'Không ngừng nâng cao tinh thần yêu nước xã hội chủ nghĩa, tinh thần quốc tế vô sản, rèn luyện ý chí chiến đấu kiên quyết và bền bỉ.',
-  'Ra sức học tập nâng cao trình độ chính trị, quân sự, văn hóa, khoa học kỹ thuật, nghiệp vụ, triệt để chấp hành điều lệnh, điều lệ.',
-  'Nêu cao tinh thần làm chủ tập thể xã hội chủ nghĩa, làm tròn nhiệm vụ chiến đấu bảo vệ Tổ quốc, xây dựng chủ nghĩa xã hội.',
-  'Luôn luôn cảnh giác, tuyệt đối giữ bí mật quân sự và bí mật quốc gia.',
-  'Thực hiện đoàn kết chặt chẽ với nhau như ruột thịt trên tình thương yêu giai cấp; hết lòng giúp đỡ nhau lúc thường cũng như lúc ra trận.',
-  'Ra sức giữ gìn vũ khí trang bị, quyết không để hư hỏng hoặc rơi vào tay quân thù.',
-  'Khi tiếp xúc với nhân dân làm đúng ba điều nên (Kính trọng dân, Giúp đỡ dân, Bảo vệ dân) và ba điều răn (Không lấy của dân, Không dọa nạt dân, Không quấy nhiễu dân).',
-  'Giữ vững phẩm chất tốt đẹp và truyền thống quyết chiến, quyết thắng của Quân đội nhân dân.',
-];
-
-const ARMY_TWELVE_RULES = [
-  'Không lấy cái kim, sợi chỉ của nhân dân.',
-  'Mua bán công bằng.',
-  'Mượn cái gì của nhân dân phải hỏi, dùng xong phải trả, làm hỏng làm mất phải đền.',
-  'Đóng quân nhà dân không được gây phiền nhiễu cho nhân dân, phải giữ gìn nhà cửa sạch sẽ.',
-  'Phải nghiêm chỉnh chấp hành chính sách dân tộc, tôn trọng tự do, tín ngưỡng, phong tục tập quán của nhân dân.',
-  'Phải đoàn kết chặt chẽ với nhân dân, kính già, yêu trẻ, đứng đắn với phụ nữ.',
-  'Không được dọa nạt, đánh mắng nhân dân.',
-  'Phải bảo vệ tính mạng, tài sản của tập thể và Nhà nước.',
-  'Phải đoàn kết, tôn trọng và ủng hộ các cơ quan dân, chính, đảng, các lực lượng vũ trang địa phương.',
-  'Phải gương mẫu chấp hành mọi đường lối, chủ trương của Đảng và chính sách, pháp luật của Nhà nước.',
-  'Phải tích cực tuyên truyền, vận động và giúp đỡ nhân dân thực hiện mọi đường lối, chủ trương của Đảng, chính sách, pháp luật của Nhà nước.',
-  'Phải giữ bí mật và vận động nhân dân giữ bí mật của Nhà nước và Quân đội.',
-];
-
 const ARMY_QUICK_JUMPS = [
   { id: 'army-sec-1', label: 'I. Ra đời & Phát triển' },
   { id: 'army-sec-2', label: 'II. 9 Nét truyền thống' },
   { id: 'army-sec-3', label: 'III. Trách nhiệm quân nhân' },
-  { id: 'army-sec-4', label: 'IV. 10 Lời thề & 12 Điều kỷ luật' },
 ];
 
 const REGION_HIGHLIGHTS = [
@@ -1119,12 +1091,11 @@ export const TraditionScreen: React.FC = () => {
                 </h3>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>
-                    Ngày <strong>22 tháng 12 năm 1944</strong>, tại{' '}
-                    <strong>khu rừng giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo</strong> thuộc
-                    châu Nguyên Bình, tỉnh Cao Bằng (nay là{' '}
-                    <strong>khu rừng Trần Hưng Đạo, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng</strong>
-                    ), <strong>Đội Việt Nam Tuyên truyền giải phóng quân</strong> được thành lập
-                    theo Chỉ thị của Chủ tịch Hồ Chí Minh.
+                    Ngày <strong>22 tháng 12 năm 1944</strong>, tại khu rừng giữa hai tổng Hoàng Hoa
+                    Thám và Trần Hưng Đạo thuộc châu Nguyên Bình, tỉnh Cao Bằng (nay là xóm Nà Sang,
+                    xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng),{' '}
+                    <strong>Đội Việt Nam Tuyên truyền giải phóng quân</strong> được thành lập theo
+                    Chỉ thị của Chủ tịch Hồ Chí Minh.
                   </li>
                   <li>
                     Đội gồm <strong>34 người</strong>, biên chế thành <strong>3 tiểu đội</strong>,
@@ -1201,9 +1172,18 @@ export const TraditionScreen: React.FC = () => {
                       <div className="min-w-0 flex-1">
                         <h3 className="font-extrabold leading-snug text-[#7F1D1D]">{item.title}</h3>
                         <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[#2B2118]">
-                          {item.points.map((pt) => (
-                            <li key={pt}>{pt}</li>
-                          ))}
+                          {item.points.map((pt) => {
+                            const colonIdx = pt.startsWith('Trong thời ') ? pt.indexOf(':') : -1;
+                            if (colonIdx !== -1) {
+                              return (
+                                <li key={pt}>
+                                  <strong>{pt.slice(0, colonIdx + 1)}</strong>
+                                  {pt.slice(colonIdx + 1)}
+                                </li>
+                              );
+                            }
+                            return <li key={pt}>{pt}</li>;
+                          })}
                         </ul>
                       </div>
                     </div>
@@ -1249,37 +1229,6 @@ export const TraditionScreen: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
-            </section>
-
-            {/* IV. 10 LỜI THỀ DANH DỰ & 12 ĐIỀU KỶ LUẬT */}
-            <section id="army-sec-4" className="scroll-mt-20 space-y-4">
-              <h2 className="rounded-xl bg-gradient-to-r from-[#1E3A8A] via-[#1D4ED8] to-[#172554] px-4 py-2.5 text-sm font-extrabold tracking-wide text-[#FFE898] shadow-xs sm:text-base">
-                IV. MƯỜI LỜI THỀ DANH DỰ VÀ MƯỜI HAI ĐIỀU KỶ LUẬT
-              </h2>
-
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <div className="overflow-hidden rounded-xl border border-[#DEC47C] bg-white shadow-2xs">
-                  <div className="bg-gradient-to-r from-[#7F1D1D] to-[#9E1616] px-4 py-2.5 text-xs font-extrabold tracking-wide text-[#FFE898] uppercase">
-                    Mười lời thề danh dự của quân nhân
-                  </div>
-                  <ol className="list-decimal space-y-2 p-4 pl-8 text-sm leading-relaxed text-[#2B2118]">
-                    {ARMY_TEN_OATHS.map((oath) => (
-                      <li key={oath}>{oath}</li>
-                    ))}
-                  </ol>
-                </div>
-
-                <div className="overflow-hidden rounded-xl border border-[#DEC47C] bg-white shadow-2xs">
-                  <div className="bg-gradient-to-r from-[#14532D] to-[#166534] px-4 py-2.5 text-xs font-extrabold tracking-wide text-[#FFE898] uppercase">
-                    Mười hai điều kỷ luật khi quan hệ với nhân dân
-                  </div>
-                  <ol className="list-decimal space-y-2 p-4 pl-8 text-sm leading-relaxed text-[#2B2118]">
-                    {ARMY_TWELVE_RULES.map((rule) => (
-                      <li key={rule}>{rule}</li>
-                    ))}
-                  </ol>
-                </div>
               </div>
             </section>
           </div>
