@@ -9,5 +9,10 @@ coverage/
 electron/node_modules/
 electron/web-dist/
 electron/release/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor-cordova-android-plugins/
+python_app/assets/audio/*.mp4
 *.apk
 *.exe

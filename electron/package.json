@@ -1,6 +1,7 @@
 {
   "name": "so-tay-dien-tu-hsq-bs-desktop",
   "version": "1.0.0",
+  "author": "Lữ đoàn Phòng không 214 - Quân khu 3",
   "description": "Phần mềm Sổ tay điện tử cho Hạ sĩ quan, Binh sĩ (Windows Desktop)",
   "main": "main.cjs",
   "private": true,
