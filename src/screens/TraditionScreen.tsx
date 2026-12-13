@@ -35,8 +35,8 @@ const BRIGADE_HIGHLIGHTS = [
   },
   {
     label: 'Danh hiệu cao quý',
-    value: 'Anh hùng LLVTND',
-    detail: 'Phong tặng ngày 18/6/1969',
+    value: 'Đơn vị Anh hùng LLVTND',
+    detail: '(18/6/1969)',
     cardClass: 'from-[#1E3A8A] via-[#1D4ED8] to-[#172554] border-[#FDE68A]',
     labelClass: 'text-[#BFDBFE]',
   },
@@ -186,8 +186,9 @@ const BRIGADE_COMMANDERS = [
   { stt: 1, role: 'Lữ đoàn trưởng', name: 'Đại tá Phạm Quốc Huy' },
   { stt: 2, role: 'Chính ủy', name: 'Đại tá Nguyễn Duy Toản' },
   { stt: 3, role: 'Phó Lữ đoàn trưởng – Tham mưu trưởng', name: 'Thượng tá Trịnh Văn Du' },
-  { stt: 4, role: 'Phó Lữ đoàn trưởng Quân sự', name: 'Thượng tá Nguyễn Văn Hùng' },
+  { stt: 4, role: 'Phó Lữ đoàn trưởng', name: 'Thượng tá Nguyễn Văn Hùng' },
   { stt: 5, role: 'Phó Chính ủy', name: 'Thượng tá Phạm Văn Dương' },
+  { stt: 6, role: 'Phó Chính ủy', name: 'Thượng tá Nguyễn Quang Huy' },
 ];
 
 const BRIGADE_DEPARTMENTS = [
@@ -195,7 +196,7 @@ const BRIGADE_DEPARTMENTS = [
     dept: 'Phòng Tham mưu',
     officers: [
       'Trung tá Nguyễn Sĩ Hà – Phó Tham mưu trưởng',
-      'Trung tá Ng– Phó Tham mưu trưởng',
+      'Trung tá Trương Công Hiếu – Phó Tham mưu trưởng',
     ],
   },
   {
@@ -225,7 +226,7 @@ const ARMY_HIGHLIGHTS = [
   {
     label: 'Ngày thành lập',
     value: '22/12/1944',
-    detail: 'Xóm Nà Sang, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng',
+    detail: 'Khu rừng Trần Hưng Đạo, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng',
     cardClass: 'from-[#8B1111] via-[#A61717] to-[#6B0D0D] border-[#F2C94C]',
     labelClass: 'text-[#FFE082]',
   },
@@ -666,7 +667,7 @@ export const TraditionScreen: React.FC = () => {
               <p>
                 Lữ đoàn Phòng không 214 (tiền thân là Trung đoàn 214) là một trong những đơn vị
                 pháo cao xạ đầu tiên của Quân đội nhân dân Việt Nam. Hiện nay, đơn vị đóng quân trên
-                địa bàn thành phố Hải Phòng, là đơn vị pháo phòng không chủ lực của Quân khu 3, có
+                địa bàn tỉnh Hải Dương, là đơn vị pháo phòng không chủ lực của Quân khu 3, có
                 nhiệm vụ chính trị trọng tâm là huấn luyện, sẵn sàng chiến đấu, quản lý tốt vùng
                 trời và các mục tiêu được giao; nhiều năm liền giữ vững danh hiệu đơn vị huấn luyện
                 giỏi và là một trong những lá cờ đầu trong phong trào Thi đua Quyết thắng của Quân
@@ -1118,11 +1119,12 @@ export const TraditionScreen: React.FC = () => {
                 </h3>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>
-                    Ngày <strong>22 tháng 12 năm 1944</strong>, tại khu rừng giữa hai tổng Hoàng Hoa
-                    Thám và Trần Hưng Đạo thuộc châu Nguyên Bình, tỉnh Cao Bằng (nay là xóm Nà Sang,
-                    xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng),{' '}
-                    <strong>Đội Việt Nam Tuyên truyền giải phóng quân</strong> được thành lập theo
-                    Chỉ thị của Chủ tịch Hồ Chí Minh.
+                    Ngày <strong>22 tháng 12 năm 1944</strong>, tại{' '}
+                    <strong>khu rừng giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo</strong> thuộc
+                    châu Nguyên Bình, tỉnh Cao Bằng (nay là{' '}
+                    <strong>khu rừng Trần Hưng Đạo, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng</strong>
+                    ), <strong>Đội Việt Nam Tuyên truyền giải phóng quân</strong> được thành lập
+                    theo Chỉ thị của Chủ tịch Hồ Chí Minh.
                   </li>
                   <li>
                     Đội gồm <strong>34 người</strong>, biên chế thành <strong>3 tiểu đội</strong>,

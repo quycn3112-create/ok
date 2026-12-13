@@ -30355,72 +30355,15 @@ var HistoryScreen = () => {
 	});
 };
 // src/components/FunctionIcons.tsx
-/** 1. Truyền thống Lữ đoàn, Quân khu — Khiên đỏ sao vàng & vòng nguyệt quế */
-var TraditionCrestIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-	viewBox: "0 0 64 64",
-	fill: "none",
-	className,
-	"aria-hidden": "true",
-	children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "trad-shield",
-			x1: "32",
-			y1: "6",
-			x2: "32",
-			y2: "58",
-			gradientUnits: "userSpaceOnUse",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#DC2626" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-				offset: "1",
-				stopColor: "#7F1D1D"
-			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "trad-gold",
-			x1: "12",
-			y1: "8",
-			x2: "52",
-			y2: "56",
-			gradientUnits: "userSpaceOnUse",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FEF08A" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-					offset: "0.5",
-					stopColor: "#F59E0B"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-					offset: "1",
-					stopColor: "#B45309"
-				})
-			]
-		})] }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M32 6L52 13V30C52 43.2 43.4 52.8 32 58C20.6 52.8 12 43.2 12 30V13L32 6Z",
-			fill: "url(#trad-shield)",
-			stroke: "url(#trad-gold)",
-			strokeWidth: "3",
-			strokeLinejoin: "round"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M32 10.5L47.5 16V29.8C47.5 40.3 40.7 48.2 32 52.8C23.3 48.2 16.5 40.3 16.5 29.8V16L32 10.5Z",
-			stroke: "#FDE68A",
-			strokeOpacity: "0.45",
-			strokeWidth: "1.2"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M21 40C18.5 34.5 18.8 27.5 22.5 22.5M43 40C45.5 34.5 45.2 27.5 41.5 22.5",
-			stroke: "#FDE68A",
-			strokeWidth: "2.2",
-			strokeLinecap: "round"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M32 18.5L35.1 26.8L43.8 27.2L36.9 32.5L39.3 41L32 36L24.7 41L27.1 32.5L20.2 27.2L28.9 26.8L32 18.5Z",
-			fill: "url(#trad-gold)",
-			stroke: "#FFFBEB",
-			strokeWidth: "1",
-			strokeLinejoin: "round"
-		})
-	]
+/** 1. Truyền thống Lữ đoàn, Quân khu — Quân hiệu Quân đội nhân dân Việt Nam */
+var TraditionCrestIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+	src: "/assets/aistudio/quan_hieu_tron.png",
+	alt: "Quân hiệu Quân đội nhân dân Việt Nam",
+	className: `${className} object-contain select-none`,
+	draggable: false,
+	referrerPolicy: "no-referrer"
 });
-/** 2. Ôn tập giáo dục chính trị — Sổ tay chính trị mở rộng kèm sao vàng */
+/** 2. Ôn tập giáo dục chính trị — Sổ tay chiến sĩ bìa cứng & bút máy vàng */
 var StudyHandbookIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	viewBox: "0 0 64 64",
 	fill: "none",
@@ -30428,71 +30371,117 @@ var StudyHandbookIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, imp
 	"aria-hidden": "true",
 	children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "study-cover",
-			x1: "8",
-			y1: "16",
-			x2: "56",
-			y2: "54",
+			id: "nb-cover",
+			x1: "12",
+			y1: "8",
+			x2: "44",
+			y2: "56",
 			gradientUnits: "userSpaceOnUse",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#16A34A" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#22C55E" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
 				offset: "1",
 				stopColor: "#14532D"
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "study-gold",
-			x1: "22",
-			y1: "6",
-			x2: "42",
-			y2: "30",
+			id: "nb-gold",
+			x1: "20",
+			y1: "8",
+			x2: "54",
+			y2: "54",
 			gradientUnits: "userSpaceOnUse",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FEF08A" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-				offset: "1",
-				stopColor: "#D97706"
-			})]
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FEF08A" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "0.55",
+					stopColor: "#F59E0B"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "1",
+					stopColor: "#B45309"
+				})
+			]
 		})] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-			x: "8",
-			y: "20",
-			width: "48",
-			height: "34",
-			rx: "5",
-			fill: "url(#study-cover)",
+			x: "11",
+			y: "9",
+			width: "33",
+			height: "46",
+			rx: "5.5",
+			fill: "url(#nb-cover)",
 			stroke: "#FDE68A",
+			strokeWidth: "2.4"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M18 9.5V54.5",
+			stroke: "#FDE68A",
+			strokeOpacity: "0.6",
 			strokeWidth: "2"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M12 22C18 19.5 25.5 20.5 32 24.5V50C25.5 46.5 18 45.5 12 47.5V22Z",
-			fill: "#FFFDF5",
-			stroke: "#D1FAE5",
-			strokeWidth: "1.2"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M52 22C46 19.5 38.5 20.5 32 24.5V50C38.5 46.5 46 45.5 52 47.5V22Z",
-			fill: "#FEF9E7",
-			stroke: "#FDE68A",
-			strokeWidth: "1.2"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M16.5 28.5H27M16.5 34.5H27M16.5 40.5H24.5M37 28.5H47.5M37 34.5H47.5M37 40.5H44.5",
-			stroke: "#166534",
-			strokeOpacity: "0.65",
-			strokeWidth: "2.2",
+			d: "M14 50.5H41",
+			stroke: "#FFFDF5",
+			strokeWidth: "2.5",
 			strokeLinecap: "round"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M35 23V37L38 34.5L41 37V23",
-			fill: "#DC2626"
+			d: "M34 9V21L37 18.5L40 21V9",
+			fill: "#EF4444",
+			stroke: "#FEF08A",
+			strokeWidth: "0.9"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "30",
+			cy: "28",
+			r: "8.5",
+			fill: "#14532D",
+			stroke: "#FDE68A",
+			strokeWidth: "1.8"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M32 6L34.2 11.4L40 11.7L35.5 15.3L37 21L32 17.8L27 21L28.5 15.3L24 11.7L29.8 11.4L32 6Z",
-			fill: "url(#study-gold)",
-			stroke: "#FFFBEB",
-			strokeWidth: "0.9",
-			strokeLinejoin: "round"
+			d: "M30 22.3L31.6 26.2L35.8 26.4L32.5 29L33.6 33.1L30 30.8L26.4 33.1L27.5 29L24.2 26.4L28.4 26.2L30 22.3Z",
+			fill: "#FEF08A"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M23 42.5H37",
+			stroke: "#FEF08A",
+			strokeWidth: "2.2",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+			transform: "rotate(28 47 34)",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "44",
+					y: "14",
+					width: "6.5",
+					height: "29",
+					rx: "2.5",
+					fill: "url(#nb-gold)",
+					stroke: "#FFFBEB",
+					strokeWidth: "1.4"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M44 43L47.25 52L50.5 43H44Z",
+					fill: "#FFFDF5",
+					stroke: "#B45309",
+					strokeWidth: "1.2",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M44 21H50.5",
+					stroke: "#7F1D1D",
+					strokeWidth: "2"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "47.25",
+					cy: "46.2",
+					r: "1",
+					fill: "#92400E"
+				})
+			]
 		})
 	]
 });
-/** 3. Kiểm tra giáo dục chính trị — Bảng trắc nghiệm kèm huy hiệu kiểm duyệt vàng */
+/** 3. Kiểm tra giáo dục chính trị — Đồng hồ bấm giờ thi & phiếu điểm A+ */
 var ExamCheckIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	viewBox: "0 0 64 64",
 	fill: "none",
@@ -30500,108 +30489,117 @@ var ExamCheckIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_
 	"aria-hidden": "true",
 	children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "exam-board",
-			x1: "12",
+			id: "sheet-bg",
+			x1: "10",
 			y1: "10",
-			x2: "48",
-			y2: "56",
+			x2: "44",
+			y2: "54",
 			gradientUnits: "userSpaceOnUse",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FFFDF7" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
 				offset: "1",
 				stopColor: "#FEE2E2"
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "exam-badge",
-			x1: "36",
-			y1: "34",
+			id: "timer-gold",
+			x1: "30",
+			y1: "24",
 			x2: "58",
 			y2: "56",
 			gradientUnits: "userSpaceOnUse",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FDE047" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-				offset: "1",
-				stopColor: "#D97706"
-			})]
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FEF08A" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "0.55",
+					stopColor: "#F59E0B"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "1",
+					stopColor: "#B45309"
+				})
+			]
 		})] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-			x: "12",
-			y: "12",
-			width: "36",
+			x: "10",
+			y: "9",
+			width: "34",
 			height: "44",
-			rx: "6",
-			fill: "url(#exam-board)",
-			stroke: "#F2C94C",
-			strokeWidth: "2.5"
+			rx: "5.5",
+			fill: "url(#sheet-bg)",
+			stroke: "#FDE68A",
+			strokeWidth: "2.4"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-			x: "21",
-			y: "7",
-			width: "18",
+			x: "15",
+			y: "14.5",
+			width: "16",
 			height: "9",
-			rx: "3.5",
-			fill: "#991B1B",
-			stroke: "#FDE68A",
-			strokeWidth: "1.8"
+			rx: "2.5",
+			fill: "#B91C1C"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "30",
-			cy: "11.5",
-			r: "1.5",
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M18.5 21.5L20.5 16.5L22.5 21.5M19.2 20H21.8M26.5 17V21M24.5 19H28.5",
+			stroke: "#FEF08A",
+			strokeWidth: "1.6",
+			strokeLinecap: "round",
+			strokeLinejoin: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M15.5 29.5H34M15.5 35.5H30M15.5 41.5H27",
+			stroke: "#991B1B",
+			strokeOpacity: "0.72",
+			strokeWidth: "2.4",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "40.5",
+			y: "21.5",
+			width: "7",
+			height: "3.5",
+			rx: "1.5",
 			fill: "#FEF08A"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "20",
-			cy: "25",
-			r: "2.6",
-			fill: "#DC2626"
-		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M26 25H41",
-			stroke: "#7F1D1D",
-			strokeWidth: "2.5",
+			d: "M52 27L55 24.5",
+			stroke: "#FEF08A",
+			strokeWidth: "2.4",
 			strokeLinecap: "round"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "20",
-			cy: "34",
-			r: "2.6",
-			fill: "#16A34A"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M26 34H38",
-			stroke: "#7F1D1D",
-			strokeWidth: "2.5",
-			strokeLinecap: "round"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "20",
-			cy: "43",
-			r: "2.6",
-			fill: "#D97706"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M26 43H34",
-			stroke: "#7F1D1D",
-			strokeWidth: "2.5",
-			strokeLinecap: "round"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "46",
-			cy: "45",
-			r: "12",
-			fill: "url(#exam-badge)",
+			cx: "44",
+			cy: "40",
+			r: "14.5",
+			fill: "url(#timer-gold)",
 			stroke: "#FFFBEB",
 			strokeWidth: "2.2"
 		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "44",
+			cy: "40",
+			r: "10.5",
+			fill: "#7F1D1D"
+		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M40.5 45.2L44.2 49L51.8 41.2",
-			stroke: "#7F1D1D",
-			strokeWidth: "3.2",
+			d: "M44 32V33.5M52 40H50.5M44 48V46.5M36 40H37.5",
+			stroke: "#FDE68A",
+			strokeWidth: "1.5",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M44 40V34.5M44 40L48.5 42.5",
+			stroke: "#FEF08A",
+			strokeWidth: "2.4",
 			strokeLinecap: "round",
 			strokeLinejoin: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "44",
+			cy: "40",
+			r: "1.8",
+			fill: "#FFFBEB"
 		})
 	]
 });
-/** 4. 15 bài hát quy định — Nốt nhạc vàng trên nền đĩa quân hành & sóng âm */
+/** 4. 15 bài hát quy định — Micro sân khấu cổ điển & sóng âm vàng */
 var MilitarySongsIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	viewBox: "0 0 64 64",
 	fill: "none",
@@ -30609,93 +30607,98 @@ var MilitarySongsIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, imp
 	"aria-hidden": "true",
 	children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "song-disc",
-			x1: "10",
+			id: "mic-head",
+			x1: "22",
 			y1: "10",
-			x2: "54",
-			y2: "54",
-			gradientUnits: "userSpaceOnUse",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#0D9488" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-				offset: "1",
-				stopColor: "#134E4A"
-			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "song-gold",
-			x1: "20",
-			y1: "12",
-			x2: "48",
-			y2: "48",
+			x2: "42",
+			y2: "38",
 			gradientUnits: "userSpaceOnUse",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FEF08A" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-					offset: "0.55",
-					stopColor: "#FACC15"
+					offset: "0.5",
+					stopColor: "#F59E0B"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
 					offset: "1",
-					stopColor: "#D97706"
+					stopColor: "#B45309"
 				})
 			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+			id: "mic-base",
+			x1: "20",
+			y1: "44",
+			x2: "44",
+			y2: "56",
+			gradientUnits: "userSpaceOnUse",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FFFDF5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+				offset: "1",
+				stopColor: "#FDE68A"
+			})]
 		})] }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "32",
-			cy: "32",
-			r: "25",
-			fill: "url(#song-disc)",
-			stroke: "#FDE68A",
-			strokeWidth: "2.8"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "32",
-			cy: "32",
-			r: "19.5",
-			stroke: "#99F6E4",
-			strokeOpacity: "0.38",
-			strokeWidth: "1.4",
-			strokeDasharray: "4 3"
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M15 19C11.5 23 11.5 30 15 34M49 19C52.5 23 52.5 30 49 34",
+			stroke: "#FEF08A",
+			strokeWidth: "2.4",
+			strokeLinecap: "round"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M12.5 26C11 29.5 11 34.5 12.5 38M51.5 26C53 29.5 53 34.5 51.5 38",
-			stroke: "#FEF08A",
+			d: "M10.5 14.5C6 20.5 6 32.5 10.5 38.5M53.5 14.5C58 20.5 58 32.5 53.5 38.5",
+			stroke: "#99F6E4",
+			strokeOpacity: "0.7",
+			strokeWidth: "2",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "22",
+			y: "10",
+			width: "20",
+			height: "28",
+			rx: "10",
+			fill: "url(#mic-head)",
+			stroke: "#FFFBEB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M25.5 18H38.5M24.5 23H39.5M25.5 28H38.5",
+			stroke: "#134E4A",
 			strokeWidth: "2.2",
 			strokeLinecap: "round"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M27 42V22L45 18V38",
-			stroke: "url(#song-gold)",
-			strokeWidth: "3.8",
+			d: "M17.5 27V29C17.5 37 24 43.5 32 43.5C40 43.5 46.5 37 46.5 29V27",
+			stroke: "#FFFDF5",
+			strokeWidth: "3",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M32 43.5V53",
+			stroke: "#FFFDF5",
+			strokeWidth: "3.2",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M22 54.5H42",
+			stroke: "url(#mic-base)",
+			strokeWidth: "4",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M47 11V17.5M47 11L52 9.5V15.5",
+			stroke: "#FEF08A",
+			strokeWidth: "1.9",
 			strokeLinecap: "round",
 			strokeLinejoin: "round"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M27 27.5L45 23.5",
-			stroke: "#FEF08A",
-			strokeWidth: "2.5"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-			cx: "23.5",
-			cy: "43",
-			rx: "5.5",
-			ry: "4.2",
-			transform: "rotate(-12 23.5 43)",
-			fill: "url(#song-gold)"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-			cx: "41.5",
-			cy: "39",
-			rx: "5.5",
-			ry: "4.2",
-			transform: "rotate(-12 41.5 39)",
-			fill: "url(#song-gold)"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M18 16L19.2 19L22 20L19.2 21L18 24L16.8 21L14 20L16.8 19L18 16Z",
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "45.5",
+			cy: "18",
+			r: "1.8",
 			fill: "#FEF08A"
 		})
 	]
 });
-/** 5. 5 điệu vũ trong sinh hoạt tập thể — Vũ điệu chiến sĩ sôi nổi & dải nhịp vàng */
+/** 5. 5 điệu vũ trong sinh hoạt tập thể — Sân khấu đồng diễn & nút phát video sao vàng */
 var CollectiveDanceIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	viewBox: "0 0 64 64",
 	fill: "none",
@@ -30703,86 +30706,105 @@ var CollectiveDanceIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, i
 	"aria-hidden": "true",
 	children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "dance-bg",
+			id: "stage-frame",
 			x1: "8",
-			y1: "8",
+			y1: "12",
 			x2: "56",
-			y2: "56",
+			y2: "52",
 			gradientUnits: "userSpaceOnUse",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#2563EB" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#1D4ED8" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
 				offset: "1",
-				stopColor: "#1E3A8A"
+				stopColor: "#172554"
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "dance-gold",
-			x1: "14",
-			y1: "14",
-			x2: "52",
-			y2: "50",
+			id: "stage-gold",
+			x1: "16",
+			y1: "10",
+			x2: "50",
+			y2: "54",
 			gradientUnits: "userSpaceOnUse",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FEF08A" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-				offset: "1",
-				stopColor: "#F59E0B"
-			})]
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FEF08A" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "0.55",
+					stopColor: "#F59E0B"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "1",
+					stopColor: "#D97706"
+				})
+			]
 		})] }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "32",
-			cy: "32",
-			r: "25",
-			fill: "url(#dance-bg)",
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "7",
+			y: "13",
+			width: "50",
+			height: "34",
+			rx: "7",
+			fill: "url(#stage-frame)",
 			stroke: "#FDE68A",
-			strokeWidth: "2.8"
+			strokeWidth: "2.6"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M11 39C18 46 28 47 36 42C44 37 49 38 54 42",
-			stroke: "url(#dance-gold)",
-			strokeWidth: "3",
+			d: "M14 17.5H18M24 17.5H28M36 17.5H40M46 17.5H50",
+			stroke: "#93C5FD",
+			strokeOpacity: "0.65",
+			strokeWidth: "2.2",
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M12 43C18 37.5 25 35.5 32 35.5C39 35.5 46 37.5 52 43",
+			stroke: "#FDE68A",
+			strokeOpacity: "0.45",
+			strokeWidth: "2",
 			strokeLinecap: "round"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "24",
-			cy: "19",
-			r: "4",
+			cx: "32",
+			cy: "30",
+			r: "10.5",
+			fill: "url(#stage-gold)",
+			stroke: "#FFFBEB",
+			strokeWidth: "1.8"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M29.2 25.3L37.4 30L29.2 34.7V25.3Z",
+			fill: "#1E3A8A",
+			stroke: "#1E3A8A",
+			strokeWidth: "1.2",
+			strokeLinejoin: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M32 4.5L33.4 7.7L36.8 8L34.2 10.2L35 13.5L32 11.7L29 13.5L29.8 10.2L27.2 8L30.6 7.7L32 4.5Z",
 			fill: "#FEF08A"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M16 29L24 25L31 28M24 25L22 36L17 45M22 36L28 43",
-			stroke: "#FFFDF2",
-			strokeWidth: "3.2",
-			strokeLinecap: "round",
-			strokeLinejoin: "round"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-			cx: "41",
-			cy: "17.5",
-			r: "4",
-			fill: "#FDE047"
+			d: "M24 53.5H40M32 47V53.5",
+			stroke: "#FDE68A",
+			strokeWidth: "3",
+			strokeLinecap: "round"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M32 27L41 23.5L49 20M41 23.5L39.5 34.5L35 44M39.5 34.5L47 41.5",
+			d: "M13 51.5C18 55 24 56 32 56C40 56 46 55 51 51.5",
 			stroke: "#FEF08A",
-			strokeWidth: "3.2",
-			strokeLinecap: "round",
-			strokeLinejoin: "round"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M32 10L33.2 13L36 14L33.2 15L32 18L30.8 15L28 14L30.8 13L32 10Z",
-			fill: "#FFFBEB"
+			strokeOpacity: "0.8",
+			strokeWidth: "2",
+			strokeLinecap: "round"
 		})
 	]
 });
-/** 6. Lưu trữ kết quả — Cúp thành tích & biểu đồ tiến bộ vàng rực */
+/** 6. Lưu trữ kết quả — Huân chương sao vàng & hồ sơ bảng điểm tăng trưởng */
 var ResultsArchiveIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	viewBox: "0 0 64 64",
 	fill: "none",
 	className,
 	"aria-hidden": "true",
 	children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-			id: "res-gold",
-			x1: "18",
-			y1: "8",
-			x2: "46",
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+			id: "medal-gold",
+			x1: "28",
+			y1: "22",
+			x2: "54",
 			y2: "54",
 			gradientUnits: "userSpaceOnUse",
 			children: [
@@ -30796,53 +30818,89 @@ var ResultsArchiveIcon = ({ className = "h-12 w-12" }) => /* @__PURE__ */ (0, im
 					stopColor: "#B45309"
 				})
 			]
-		}) }),
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+			id: "chart-card",
+			x1: "8",
+			y1: "10",
+			x2: "42",
+			y2: "52",
+			gradientUnits: "userSpaceOnUse",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FFFDF5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+				offset: "1",
+				stopColor: "#FEF3C7"
+			})]
+		})] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-			x: "10",
-			y: "38",
-			width: "7",
-			height: "16",
-			rx: "2",
-			fill: "#FDE68A",
-			fillOpacity: "0.45"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-			x: "47",
-			y: "28",
-			width: "7",
-			height: "26",
-			rx: "2",
-			fill: "#FDE68A",
-			fillOpacity: "0.6"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M21 16H14C14 24.5 17.5 29.5 23 30.5M43 16H50C50 24.5 46.5 29.5 41 30.5",
+			x: "8",
+			y: "10",
+			width: "34",
+			height: "42",
+			rx: "5.5",
+			fill: "url(#chart-card)",
 			stroke: "#FDE68A",
-			strokeWidth: "3",
-			strokeLinecap: "round"
-		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M20 12H44V25C44 32.5 38.6 38.5 32 38.5C25.4 38.5 20 32.5 20 25V12Z",
-			fill: "url(#res-gold)",
-			stroke: "#FFFBEB",
-			strokeWidth: "2"
+			strokeWidth: "2.3"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-			x: "29",
-			y: "38.5",
-			width: "6",
-			height: "8.5",
-			fill: "#F59E0B"
+			x: "14",
+			y: "34",
+			width: "5",
+			height: "11",
+			rx: "1.5",
+			fill: "#D97706"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "22",
+			y: "27",
+			width: "5",
+			height: "18",
+			rx: "1.5",
+			fill: "#B91C1C"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			x: "30",
+			y: "20",
+			width: "5",
+			height: "25",
+			rx: "1.5",
+			fill: "#15803D"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M21 47H43L45.5 54H18.5L21 47Z",
-			fill: "#78350F",
-			stroke: "#FDE68A",
+			d: "M14 26L22 20L32 15",
+			stroke: "#92400E",
+			strokeWidth: "2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M39 14H53L51 32H41L39 14Z",
+			fill: "#DC2626",
+			stroke: "#FEF08A",
 			strokeWidth: "2",
 			strokeLinejoin: "round"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-			d: "M32 17.5L33.9 22.1L38.8 22.4L35 25.5L36.3 30.3L32 27.6L27.7 30.3L29 25.5L25.2 22.4L30.1 22.1L32 17.5Z",
+			d: "M46 14V32",
+			stroke: "#FEF08A",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "46",
+			cy: "42",
+			r: "12.5",
+			fill: "url(#medal-gold)",
+			stroke: "#FFFBEB",
+			strokeWidth: "2.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			cx: "46",
+			cy: "42",
+			r: "9",
+			stroke: "#92400E",
+			strokeOpacity: "0.45",
+			strokeWidth: "1.2"
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			d: "M46 35.2L48.1 39.8L53.1 40.2L49.3 43.4L50.5 48.3L46 45.7L41.5 48.3L42.7 43.4L38.9 40.2L43.9 39.8L46 35.2Z",
 			fill: "#991B1B"
 		})
 	]
@@ -32034,8 +32092,8 @@ var BRIGADE_HIGHLIGHTS = [
 	},
 	{
 		label: "Danh hiệu cao quý",
-		value: "Anh hùng LLVTND",
-		detail: "Phong tặng ngày 18/6/1969",
+		value: "Đơn vị Anh hùng LLVTND",
+		detail: "(18/6/1969)",
 		cardClass: "from-[#1E3A8A] via-[#1D4ED8] to-[#172554] border-[#FDE68A]",
 		labelClass: "text-[#BFDBFE]"
 	}
@@ -32174,19 +32232,24 @@ var BRIGADE_COMMANDERS = [
 	},
 	{
 		stt: 4,
-		role: "Phó Lữ đoàn trưởng Quân sự",
+		role: "Phó Lữ đoàn trưởng",
 		name: "Thượng tá Nguyễn Văn Hùng"
 	},
 	{
 		stt: 5,
 		role: "Phó Chính ủy",
 		name: "Thượng tá Phạm Văn Dương"
+	},
+	{
+		stt: 6,
+		role: "Phó Chính ủy",
+		name: "Thượng tá Nguyễn Quang Huy"
 	}
 ];
 var BRIGADE_DEPARTMENTS = [
 	{
 		dept: "Phòng Tham mưu",
-		officers: ["Trung tá Nguyễn Sĩ Hà – Phó Tham mưu trưởng", "Trung tá Ng– Phó Tham mưu trưởng"]
+		officers: ["Trung tá Nguyễn Sĩ Hà – Phó Tham mưu trưởng", "Trung tá Trương Công Hiếu – Phó Tham mưu trưởng"]
 	},
 	{
 		dept: "Phòng Chính trị",
@@ -32219,7 +32282,7 @@ var ARMY_HIGHLIGHTS = [
 	{
 		label: "Ngày thành lập",
 		value: "22/12/1944",
-		detail: "Xóm Nà Sang, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng",
+		detail: "Khu rừng Trần Hưng Đạo, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng",
 		cardClass: "from-[#8B1111] via-[#A61717] to-[#6B0D0D] border-[#F2C94C]",
 		labelClass: "text-[#FFE082]"
 	},
@@ -32676,7 +32739,7 @@ var TraditionScreen = () => {
 									className: "rounded-xl bg-gradient-to-r from-[#7F1D1D] via-[#9E1616] to-[#7F1D1D] px-4 py-2.5 text-sm font-extrabold tracking-wide text-[#FFE898] shadow-xs sm:text-base",
 									children: "I. KHÁI QUÁT CHUNG VÀ HOÀN CẢNH RA ĐỜI"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Lữ đoàn Phòng không 214 (tiền thân là Trung đoàn 214) là một trong những đơn vị pháo cao xạ đầu tiên của Quân đội nhân dân Việt Nam. Hiện nay, đơn vị đóng quân trên địa bàn thành phố Hải Phòng, là đơn vị pháo phòng không chủ lực của Quân khu 3, có nhiệm vụ chính trị trọng tâm là huấn luyện, sẵn sàng chiến đấu, quản lý tốt vùng trời và các mục tiêu được giao; nhiều năm liền giữ vững danh hiệu đơn vị huấn luyện giỏi và là một trong những lá cờ đầu trong phong trào Thi đua Quyết thắng của Quân khu." }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Lữ đoàn Phòng không 214 (tiền thân là Trung đoàn 214) là một trong những đơn vị pháo cao xạ đầu tiên của Quân đội nhân dân Việt Nam. Hiện nay, đơn vị đóng quân trên địa bàn tỉnh Hải Dương, là đơn vị pháo phòng không chủ lực của Quân khu 3, có nhiệm vụ chính trị trọng tâm là huấn luyện, sẵn sàng chiến đấu, quản lý tốt vùng trời và các mục tiêu được giao; nhiều năm liền giữ vững danh hiệu đơn vị huấn luyện giỏi và là một trong những lá cờ đầu trong phong trào Thi đua Quyết thắng của Quân khu." }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -33132,8 +33195,13 @@ var TraditionScreen = () => {
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
 												"Ngày ",
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "22 tháng 12 năm 1944" }),
-												", tại khu rừng giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo thuộc châu Nguyên Bình, tỉnh Cao Bằng (nay là xóm Nà Sang, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng),",
+												", tại",
 												" ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "khu rừng giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo" }),
+												" thuộc châu Nguyên Bình, tỉnh Cao Bằng (nay là",
+												" ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "khu rừng Trần Hưng Đạo, xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng" }),
+												"), ",
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Đội Việt Nam Tuyên truyền giải phóng quân" }),
 												" được thành lập theo Chỉ thị của Chủ tịch Hồ Chí Minh."
 											] }),
